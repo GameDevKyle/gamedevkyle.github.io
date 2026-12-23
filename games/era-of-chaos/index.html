@@ -61,6 +61,25 @@
         </div>
       </div>
     </section>
+    <section class="wrap section" id="screens" aria-labelledby="screens-title">
+      <div class="section-head">
+        <h2 id="screens-title">스크린샷</h2>
+        <div class="switches"><span id="position" aria-live="polite"></span>
+          <button class="icon prev" aria-label="이전 스크린샷"><svg><use href="#arrow"/></svg></button>
+          <button class="icon next" aria-label="다음 스크린샷"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail">
+        <a href="/assets/screens/era-of-chaos/combat.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/combat.webp" alt="쌍검 전사의 자동 전투"></a>
+        <a href="/assets/screens/era-of-chaos/class.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/class.webp" alt="직업과 시작 무기 선택"></a>
+        <a href="/assets/screens/era-of-chaos/quests.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/quests.webp" alt="의뢰소 게시판과 모험 기록"></a>
+        <a href="/assets/screens/era-of-chaos/gear.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/gear.webp" alt="캐릭터의 착용 장비"></a>
+        <a href="/assets/screens/era-of-chaos/race.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/race.webp" alt="캐릭터 생성과 종족 선택"></a>
+        <a href="/assets/screens/era-of-chaos/stats.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/stats.webp" alt="전사의 능력치와 칭호"></a>
+        <a href="/assets/screens/era-of-chaos/log.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/log.webp" alt="실시간 전투 기록"></a>
+        <a href="/assets/screens/era-of-chaos/inn.webp"><img loading="lazy" src="/assets/screens/era-of-chaos/inn.webp" alt="여관의 메뉴와 포만감 보너스"></a>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap foot"><span>© 2026 Hobinary Studio</span>
@@ -76,6 +95,10 @@
     <a class="text-link" href="mailto:gametechdev.kyle@gmail.com"><svg><use href="#mail"/></svg>gametechdev.kyle@gmail.com</a>
     <div class="note">이메일에 비밀번호나 기기 광고 ID 등 민감한 정보는 포함하지 마세요.</div>
   </dialog>
-
+  <dialog id="viewer" aria-label="스크린샷 확대">
+    <button class="icon close" aria-label="닫기"><svg><use href="#x"/></svg></button>
+    <img alt=""><div class="switches"><button class="icon prev" aria-label="이전 이미지"><svg><use href="#arrow"/></svg></button>
+    <span aria-live="polite"></span><button class="icon next" aria-label="다음 이미지"><svg><use href="#arrow"/></svg></button></div>
+  </dialog>
 </body>
 </html>

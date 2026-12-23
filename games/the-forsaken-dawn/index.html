@@ -61,6 +61,23 @@
         </div>
       </div>
     </section>
+    <section class="wrap section" id="screens" aria-labelledby="screens-title">
+      <div class="section-head">
+        <h2 id="screens-title">스크린샷</h2>
+        <div class="switches"><span id="position" aria-live="polite"></span>
+          <button class="icon prev" aria-label="이전 스크린샷"><svg><use href="#arrow"/></svg></button>
+          <button class="icon next" aria-label="다음 스크린샷"><svg><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="rail">
+        <a href="/assets/screens/the-forsaken-dawn/origin.webp"><img loading="lazy" src="/assets/screens/the-forsaken-dawn/origin.webp" alt="몰락 기사의 직업과 출신 선택"></a>
+        <a href="/assets/screens/the-forsaken-dawn/gate.webp"><img loading="lazy" src="/assets/screens/the-forsaken-dawn/gate.webp" alt="닫힌 성문 앞에서 행동 선택"></a>
+        <a href="/assets/screens/the-forsaken-dawn/persuasion.webp"><img loading="lazy" src="/assets/screens/the-forsaken-dawn/persuasion.webp" alt="경비병 설득을 위한 20면체 주사위 판정"></a>
+        <a href="/assets/screens/the-forsaken-dawn/battle.webp"><img loading="lazy" src="/assets/screens/the-forsaken-dawn/battle.webp" alt="굶주린 망자와의 전투"></a>
+        <a href="/assets/screens/the-forsaken-dawn/damage.webp"><img loading="lazy" src="/assets/screens/the-forsaken-dawn/damage.webp" alt="6면체 주사위로 공격 피해 결정"></a>
+        <a href="/assets/screens/the-forsaken-dawn/journal.webp"><img loading="lazy" src="/assets/screens/the-forsaken-dawn/journal.webp" alt="여정 기록과 체력 변화"></a>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap foot"><span>© 2026 Hobinary Studio</span>
@@ -76,6 +93,10 @@
     <a class="text-link" href="mailto:gametechdev.kyle@gmail.com"><svg><use href="#mail"/></svg>gametechdev.kyle@gmail.com</a>
     <div class="note">이메일에 비밀번호나 기기 광고 ID 등 민감한 정보는 포함하지 마세요.</div>
   </dialog>
-
+  <dialog id="viewer" aria-label="스크린샷 확대">
+    <button class="icon close" aria-label="닫기"><svg><use href="#x"/></svg></button>
+    <img alt=""><div class="switches"><button class="icon prev" aria-label="이전 이미지"><svg><use href="#arrow"/></svg></button>
+    <span aria-live="polite"></span><button class="icon next" aria-label="다음 이미지"><svg><use href="#arrow"/></svg></button></div>
+  </dialog>
 </body>
 </html>
