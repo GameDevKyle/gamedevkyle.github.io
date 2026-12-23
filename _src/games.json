@@ -12,7 +12,15 @@
       "privacy",
       "account-deletion"
     ],
-    "trailer": "/assets/dice-of-abyss.mp4?v=c4"
+    "trailer": "/assets/dice-of-abyss.mp4?v=c4",
+    "release": "정식 출시일 미발표",
+    "updates": [
+      {
+        "version": "",
+        "title": "주사위 눈마다 달라지는 사거리",
+        "summary": "개발 중인 원정에서는 주사위 눈마다 공격이 닿는 범위가 다릅니다. 적의 전열이 버티는 동안에는 근거리 공격으로 후열을 노릴 수 없습니다."
+      }
+    ]
   },
   {
     "slug": "the-forsaken-dawn",
@@ -23,7 +31,15 @@
     "pitch": "태양이 사라진 지 73일. 주사위를 굴려 잿빛 관문 너머 마지막 불빛을 찾아가세요.",
     "cover": "/assets/dawn.webp",
     "share": "/assets/dawn.webp",
-    "policies": []
+    "policies": [],
+    "release": "정식 출시일 미발표",
+    "updates": [
+      {
+        "version": "v0.7",
+        "title": "주사위 판정과 이야기의 갈림길",
+        "summary": "20면체 주사위가 멈추면 결과가 나온 면이 밝아집니다. 1이 나오면 대실패, 20이 나오면 대성공으로 이어지고 그 결과에 따라 이야기가 달라집니다."
+      }
+    ]
   },
   {
     "slug": "era-of-chaos",
@@ -34,6 +50,14 @@
     "pitch": "접속을 쉬는 동안에도 사냥은 계속됩니다. 장비를 다듬고 동료와 레이드에 도전하세요.",
     "cover": "/assets/chaos.webp",
     "share": "/assets/chaos.webp",
-    "policies": []
+    "policies": [],
+    "release": "정식 출시일 미발표",
+    "updates": [
+      {
+        "version": "v0.2.35",
+        "title": "거래소에서 장비 비교와 묶음 구매",
+        "summary": "거래소에서 구매 전에 착용 중인 장비와 성능을 비교할 수 있습니다. 같은 아이템을 여러 개 살 때는 가장 저렴한 매물부터 묶어 구매할 수 있습니다."
+      }
+    ]
   }
 ]

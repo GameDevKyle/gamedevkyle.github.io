@@ -33,3 +33,32 @@ def timeline(entries):
             items.append(f'<li><time datetime="{month:%Y-%m}">{month.month}월</time><div>{title}</div></li>')
         years.append(f'<div class="year"><h3>{year}</h3><ul>{"".join(items)}</ul></div>')
     return "\n".join(years)
+
+
+def progress(game, overview=False):
+    """Show the latest highlight on the board and recent history on the game page."""
+    rows = []
+    for entry in game["updates"][:1 if overview else 4]:
+        label = game["status"] if overview else "주요 업데이트"
+        if entry["version"]:
+            label += " · " + entry["version"]
+        title = escape(entry["title"])
+        if overview:
+            name = escape(game["name"])
+            url = f'/games/{game["slug"]}/#updates'
+            rows.append(f'''          <article>
+            <img src="{escape(game["cover"])}" alt="">
+            <div>
+              <p class="category">{escape(label)} · {escape(game["release"])}</p>
+              <h2><a href="{url}">{name}</a></h2>
+              <p>{title}</p>
+              <a class="text-link" href="{url}">업데이트 자세히 보기 →</a>
+            </div>
+          </article>''')
+        else:
+            rows.append(f'''          <article class="community-post">
+            <p class="category">{escape(label)}</p>
+            <h2>{title}</h2>
+            <p>{escape(entry["summary"])}</p>
+          </article>''')
+    return "\n".join(rows)

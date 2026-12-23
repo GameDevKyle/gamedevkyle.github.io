@@ -76,7 +76,7 @@ def game_section(feed, catalog, game):
     if not rows:
         rows = '<p>공식 채널에서 스튜디오의 영상과 게시물을 확인하세요.</p>'
     return f'''
-    <section class="wrap section news" id="youtube" aria-labelledby="youtube-heading">
+    <section class="wrap section news" id="youtube-news" aria-labelledby="youtube-heading">
       <div class="section-head"><h2 id="youtube-heading">유튜브 소식</h2></div>
       <div class="board">
 {rows}

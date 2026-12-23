@@ -5,7 +5,7 @@ from html import escape
 from pathlib import Path
 from string import Template
 
-from sections import directory_row, policy_links, timeline
+from sections import progress, directory_row, policy_links, timeline
 from youtube_posts import board
 from channel import game_section, listings
 
@@ -47,6 +47,16 @@ def games(catalog, feed):
             trailers.append(trailer)
             dialogs += "\n" + trailer
             body = body.replace("$trailer", escape(game["trailer"]))
+        body = body.replace("$genre", escape(game["genre"])).replace("$status", escape(game["status"]))
+        if game.get("updates"):
+            body += f"""
+    <section id="updates" class="wrap news" aria-labelledby="update-title">
+      <div class="section-head"><h2 id="update-title">개발 현황과 출시 정보</h2></div>
+      <p class="category">{escape(game["status"])} · {escape(game["release"])}</p>
+      <div class="board">
+{progress(game)}
+      </div>
+    </section>"""
         body += game_section(feed, catalog, game)
         cards.append(Template(source("card.html")).substitute(
             video=("\n                " + video if video else ""), **{k: escape(v) for k, v in game.items() if isinstance(v, str)}))
@@ -92,5 +102,6 @@ if __name__ == "__main__":
     history = timeline(json.loads(source("history.json")))
     render("/studio/", "스튜디오 소개 | Hobinary Studio", "Hobinary Studio 소개와 연혁입니다.",
            Template(source("studio.html")).substitute(history=history), tab="studio")
+    updates = "\n".join(progress(game, overview=True) for game in catalog if game.get("updates"))
     render("/news/", "소식 | Hobinary Studio", "게임 소식과 Hobinary Studio 유튜브 채널을 만나보세요.",
-           Template(source("news.html")).substitute(channel=listings(feed, catalog), posts=board(posts)), tab="news")
+           Template(source("news.html")).substitute(updates=updates, channel=listings(feed, catalog), posts=board(posts)), tab="news")
