@@ -1,0 +1,74 @@
+name: Studio change check
+on:
+  schedule:
+    - cron: '47 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/studio/**', '.github/workflows/studio.yml']
+permissions:
+  contents: write
+  pages: write
+concurrency: studio-change-check
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && github.repository == 'GameDevKyle/gamedevkyle.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - id: config
+        name: Check access configuration
+        env:
+          CATALOG: ${{ secrets.REPO_LIST }}
+          GAMES: ${{ secrets.GAMES_READ }}
+        run: |
+          if [ -z "$CATALOG" ] || [ -z "$GAMES" ]; then
+            echo "::warning::Waiting for REPO_LIST and GAMES_READ"
+          else
+            echo "ready=yes" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - run: python3 .github/studio/test_monitor.py
+      - uses: actions/cache/restore@v4
+        if: steps.config.outputs.ready == 'yes'
+        with:
+          path: .studio-state
+          key: studio-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: studio-v1-
+      - id: scan
+        if: steps.config.outputs.ready == 'yes'
+        env:
+          REPO_LIST: ${{ secrets.REPO_LIST }}
+          GAMES_READ: ${{ secrets.GAMES_READ }}
+        run: python3 .github/studio/monitor.py
+      - name: Publish verified changes
+        if: steps.scan.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- _src/games.json; then exit 0; fi
+          python3 _src/build.py
+          git add _src/games.json index.html games/*/index.html news/index.html
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m '게임별 개발 소식 갱신'
+          gh auth setup-git
+          git push origin HEAD:main
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - uses: actions/cache/save@v4
+        if: success() && steps.scan.outcome == 'success'
+        with:
+          path: .studio-state
+          key: studio-v1-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: New repository approval required
+        if: steps.scan.outputs.approval == '1'
+        run: |
+          echo '::error::새 저장소가 감지됐습니다. GitHub에서 확인한 뒤 이 채팅에 추가할 게임을 지정해 승인해 주세요. 승인 전에는 조사하거나 게시하지 않습니다.'
+          exit 1
+      - name: Report incomplete checks
+        if: always() && steps.scan.outputs.failed == '1'
+        run: exit 1

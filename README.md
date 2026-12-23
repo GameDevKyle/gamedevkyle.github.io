@@ -36,8 +36,28 @@ GitHub Actions의 Sync public YouTube updates가 6시간마다 공개 채널의 
 
 ### 게임별 개발 현황 및 출시 정보
 
-홈페이지 정기 점검 작업은 게임별 기본 브랜치의 변경 이력과 공식 공지를 확인하고 공개할 내용이 바뀔 때만 `_src/games.json`을 갱신합니다. 게임 저장소에 쓰기 권한이나 배포용 토큰을 추가할 필요가 없습니다.
+홈페이지 정기 점검 작업은 게임별 기본 브랜치의 변경 이력과 릴리스를 확인하고 공개할 내용이 바뀔 때만 `_src/games.json`을 갱신합니다. 게임 저장소에 쓰기 권한이나 배포용 토큰을 추가할 필요가 없습니다.
 
 - `status`는 현재 개발 또는 테스트 단계, `release`는 공식 발표된 출시 정보입니다. 개발 빌드, 베타 배포, 정식 출시를 구분합니다.
 - `updates`는 최신순입니다. 항목마다 `version`(확인되지 않으면 빈 문자열), `title`, `summary`를 기록합니다. 소식에는 최신 한 건, 각 게임에는 최근 네 건을 표시합니다.
 - 확인할 수 없는 정보는 이전 값을 유지합니다. 비공개 자료의 원문이나 내부 링크는 게시하지 않습니다. 공개 단계가 바뀌면 기존 모집 안내와 참여 경로도 함께 점검합니다.
+
+### 변경 감지와 AI 분석
+
+[Studio change check](https://github.com/GameDevKyle/gamedevkyle.github.io/actions/workflows/studio.yml)는 6시간마다 실행됩니다. 설정 후 Run workflow로 바로 확인할 수 있습니다. 기존 채팅의 주기적 AI 작업은 중지했습니다.
+
+[Actions secrets](https://github.com/GameDevKyle/gamedevkyle.github.io/settings/secrets/actions)에 만료 기한이 있는 GitHub fine-grained PAT 두 개를 따로 등록합니다. 시크릿이 없으면 자체 테스트만 수행합니다.
+
+- REPO_LIST는 GameDevKyle의 All repositories, Metadata 읽기만 허용합니다. 개인 계정 소유 저장소 목록 확인에 사용합니다.
+- GAMES_READ는 승인한 게임 저장소만 선택하고 Contents 읽기만 허용합니다. 게임 저장소에 대한 쓰기 권한은 필요 없습니다.
+- 변경 시에만 Actions 실행기에 Qwen2.5 1.5B Instruct를 내려받고 네트워크를 차단한 별도 프로세스에서 추론합니다. GitHub Actions 실행 시간이 소요됩니다.
+
+기본 브랜치의 최근 커밋 50건과 초안을 제외한 최근 릴리스의 지문을 비교합니다. 변경이 없으면 모델을 호출하지 않습니다. 변경이 있으면 필터를 통과한 커밋 제목과 릴리스 이름, 공개된 게임 정보만 실행기 내부의 모델에 입력합니다. 소스, 본문, 작성자, 링크는 모델에 보내지 않습니다. 제목에 민감한 내용을 쓰지 마세요. 모델의 요약은 검사를 거쳐 홈페이지에 자동 게시됩니다. AI가 출시를 결정하지 않습니다. 공개를 확정한 정식 GitHub Release의 본문에 아래 형식으로 한 줄을 넣으면 단계와 출시 문구를 갱신합니다. 프리릴리스와 초안은 출시 정보에 사용하지 않습니다.
+
+```text
+HOBINARY_PUBLIC: {"status":"정식 출시","release":"Android 출시"}
+```
+
+승인 목록은 .github/studio/baseline.json의 approved입니다. 키는 숫자 저장소 ID의 SHA-256 값, 값은 홈페이지 게임 slug입니다. seen에는 최초 비교용 지문을 둡니다. 후속 상태는 Actions 캐시에 지문으로만 보관하며 캐시가 사라지면 최초 기준 이후 변경을 재검사합니다.
+
+새 저장소는 이름을 노출하지 않고 Actions의 New repository approval required 단계에서 실패 알림을 한 번 발생시킵니다. GitHub Actions 실패 알림을 켜 두세요. 신규 후보는 게임 여부와 무관하게 확인이 필요합니다. 소유자가 채팅에서 특정 게임 추가를 승인하면 홈페이지 등록, approved 및 seen 갱신, GAMES_READ 접근 목록 추가가 필요합니다. 제외 대상은 ignore에 지문만 기록합니다. 시크릿 권한만 늘려도 승인 목록에 없는 저장소의 내용은 조회하지 않습니다.
