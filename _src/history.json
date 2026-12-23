@@ -1,6 +1,4 @@
 [
-  {"date": "2026-12-23", "title": "Hobinary Studio 공식 홈페이지 개설", "url": "/"},
-  {"date": "2026-12-22", "title": "심연의 주사위 Android 내부 테스트 버전 배포", "url": "/games/dice-of-abyss/"},
-  {"date": "2026-12-20", "title": "심연의 주사위 30초 트레일러 제작", "url": "/news/#trailer"},
-  {"date": "2026-12-11", "title": "심연의 주사위 프로토타입 v0.37 개발 기록"}
+  {"date": "2026-12", "title": "Hobinary Studio 공식 홈페이지 개설", "url": "/"},
+  {"date": "2026-12", "title": "심연의 주사위 Android 비공개 테스트 시작", "url": "/games/dice-of-abyss/"}
 ]

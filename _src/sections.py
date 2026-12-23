@@ -1,5 +1,5 @@
 """Shared HTML for the studio timeline and game-specific privacy documents."""
-from datetime import date
+from datetime import datetime
 from html import escape
 from itertools import groupby
 
@@ -26,10 +26,10 @@ def timeline(entries):
     for year, events in groupby(ordered, lambda e: e["date"][:4]):
         items = []
         for event in events:
-            day = date.fromisoformat(event["date"])
+            month = datetime.strptime(event["date"], "%Y-%m")
             title = escape(event["title"])
             if event.get("url"):
                 title = f'<a href="{escape(event["url"])}">{title} <svg aria-hidden="true"><use href="#arrow"/></svg></a>'
-            items.append(f'<li><time datetime="{day}">{day:%m.%d}</time><div>{title}</div></li>')
+            items.append(f'<li><time datetime="{month:%Y-%m}">{month.month}월</time><div>{title}</div></li>')
         years.append(f'<div class="year"><h3>{year}</h3><ul>{"".join(items)}</ul></div>')
     return "\n".join(years)
