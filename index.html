@@ -3,24 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Hobinary Studio | 심연의 주사위</title>
-  <meta name="description" content="작은 아이디어에서 시작되는 새로운 모험. Hobinary Studio의 턴제 로그라이크 RPG 심연의 주사위 게임 영상과 스크린샷을 보고 Android 비공개 테스트에 참여하세요.">
+  <title>Hobinary Studio | 게임</title>
+  <meta name="description" content="Hobinary Studio의 게임과 트레일러, 테스트 참여 안내를 만나보세요.">
   <meta name="theme-color" content="#0d0818">
-  <meta property="og:title" content="심연의 주사위 · Hobinary Studio">
-  <meta property="og:description" content="네 영웅의 주사위를 굴려 심연 20층에 도전하세요. Android 비공개 테스트 참여 안내와 게임 영상.">
+  <meta property="og:title" content="Hobinary Studio | 게임">
+  <meta property="og:description" content="Hobinary Studio의 게임과 트레일러, 테스트 참여 안내를 만나보세요.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://gamedevkyle.github.io/">
-  <meta property="og:image" content="https://gamedevkyle.github.io/assets/social.png">
-  <meta property="og:image:alt" content="심연의 주사위 게임 로고">
+  <meta property="og:image" content="https://gamedevkyle.github.io/assets/studio.webp">
   <link rel="canonical" href="https://gamedevkyle.github.io/">
-  <link rel="icon" href="assets/hobinary.webp">
-  <link rel="preload" href="assets/Galmuri11-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/abyss.webp" as="image">
-  <link rel="stylesheet" href="style.css">
-  <noscript><style>dialog#join,dialog#support{display:block;position:relative;margin:24px auto} .close,.switches,button{display:none!important}</style></noscript>
-  <script defer src="site.js"></script>
+  <link rel="icon" href="/assets/hobinary.webp">
+  <link rel="preload" href="/assets/Galmuri11-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css?v=2">
+  <noscript><style>dialog#join,dialog#support{display:block;position:relative;margin:24px auto} .close,.switches,button{display:none!important}@media(max-width:880px){nav{display:flex;justify-content:center;gap:28px;padding:0}header{margin-bottom:48px}nav a[aria-current]:after{display:none}}</style></noscript>
+  <script defer src="/site.js?v=2"></script>
 </head>
-<body>
+<body id="top">
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
@@ -30,110 +28,60 @@
   </svg>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#game" lang="en"><span class="crest"></span>Hobinary Studio</a>
+      <a class="brand" href="/" lang="en"><span class="crest"></span>Hobinary Studio</a>
       <nav id="nav" aria-label="주 메뉴">
-        <a href="#game" aria-current="location">게임 소개</a>
-        <a href="#screens">스크린샷</a>
-        <a href="#studio">스튜디오</a>
+        <a href="/#games" aria-current="page">게임</a>
+        <a href="/studio/">스튜디오 소개</a>
       </nav>
       <button class="contact" data-open="support"><svg aria-hidden="true"><use href="#mail"/></svg>문의하기</button>
       <button class="toggle" aria-controls="nav" aria-expanded="false" aria-label="메뉴 열기"><svg aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     </div>
   </header>
   <main>
-    <section id="game" aria-labelledby="title">
-      <div class="hero">
-        <div class="art"><img src="assets/abyss.webp" alt="보랏빛 마법진 위로 떠오른 황금빛 주사위" fetchpriority="high"></div>
-        <div class="embers" aria-hidden="true"></div>
-        <div class="wrap">
-          <div class="intro">
-            <p class="eyebrow" lang="en"><span></span>Dice of Abyss<span></span></p>
-            <h1 id="title">심연의 주사위</h1>
-            <p class="pitch">네 영웅의 운명을 건 턴제 로그라이크 RPG.<br>주사위를 굴려 심연의 20층에 도전하세요.</p>
-            <div class="actions">
-              <a class="button primary" href="#join" data-open="join">
-                <svg class="store" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 2 10 10L3 22zM5 2l11 6.2-2.3 2.6zM5 22l11-6.2-2.3-2.6zM15 12l2.5-2.9 4 2.3q1 .6 0 1.2l-4 2.3z"/></svg>
-                비공개 테스트 참여
-              </a>
-              <a class="button secondary" href="assets/dice-of-abyss.mp4" data-open="trailer"><svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg>트레일러 보기</a>
+    <div class="panorama">
+      <img fetchpriority="high" src="/assets/studio.webp" width="1600" height="900" alt="Hobinary Studio · 달빛 아래 보랏빛 계곡과 모험가">
+    </div>
+    <section id="games" aria-labelledby="catalog-title">
+      <div class="jewel" aria-hidden="true"><i></i></div>
+      <div class="wrap section">
+        <h1 id="catalog-title">게임 목록</h1>
+        <div class="catalog">
+          <article class="game-card">
+            <a class="cover" href="/games/dice-of-abyss/" aria-label="심연의 주사위 소개"><img src="/assets/abyss.webp" alt=""></a>
+            <div class="card-copy">
+              <p class="platform">Android 비공개 테스트</p>
+              <h2><a href="/games/dice-of-abyss/">심연의 주사위</a></h2>
+              <p class="genre" lang="en">Dice of Abyss</p>
+              <p class="summary">턴제 로그라이크 RPG<br>네 영웅의 주사위를 굴려 심연의 20층에 도전하세요.</p>
+              <div class="actions">
+                <a class="button primary" href="/games/dice-of-abyss/">게임 자세히 보기</a>
+                <a class="button secondary" href="/assets/dice-of-abyss.mp4?v=c4" data-open="trailer-dice-of-abyss"><svg class="play" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg>트레일러 보기</a>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
-      </div>
-      <div class="features">
-        <div class="jewel" aria-hidden="true"><i></i></div>
-        <div class="wrap perks">
-          <article><img src="assets/roll.svg" alt=""><div><h2>주사위 전투</h2><p>적의 다음 수를 읽고, 남길 주사위와<br>다시 굴릴 주사위를 고르세요.</p></div></article>
-          <article><img src="assets/blades.svg" alt=""><div><h2>나만의 원정대</h2><p>네 영웅의 직업과 장비를 조합해<br>나만의 전술을 완성하세요.</p></div></article>
-          <article><img src="assets/tower.svg" alt=""><div><h2>심연 20층</h2><p>다섯 층마다 기다리는 보스를 꺾고<br>유물의 힘으로 더 깊이 내려가세요.</p></div></article>
-        </div>
-      </div>
-    </section>
-    <section class="wrap section" id="screens" aria-labelledby="screens-title">
-      <div class="section-head">
-        <h2 id="screens-title">스크린샷</h2>
-        <div class="switches"><span id="position" aria-live="polite"></span>
-          <button class="icon prev" aria-label="이전 스크린샷"><svg><use href="#arrow"/></svg></button>
-          <button class="icon next" aria-label="다음 스크린샷"><svg><use href="#arrow"/></svg></button>
-        </div>
-      </div>
-      <div class="rail">
-        <a href="assets/screens/02-party.webp"><img loading="lazy" src="assets/screens/02-party.webp" alt="원정대 결성"></a>
-        <a href="assets/screens/03-target.webp"><img loading="lazy" src="assets/screens/03-target.webp" alt="공격 대상 선택"></a>
-        <a href="assets/screens/05-camp.webp"><img loading="lazy" src="assets/screens/05-camp.webp" alt="캠프에서 장비 정비"></a>
-        <a href="assets/screens/01-boss.webp"><img loading="lazy" src="assets/screens/01-boss.webp" alt="심연의 왕과의 전투"></a>
-        <a href="assets/screens/06-promotion.webp"><img loading="lazy" src="assets/screens/06-promotion.webp" alt="영웅 전직"></a>
-        <a href="assets/screens/07-relic.webp"><img loading="lazy" src="assets/screens/07-relic.webp" alt="유물 선택"></a>
-        <a href="assets/screens/04-mage.webp"><img loading="lazy" src="assets/screens/04-mage.webp" alt="마법사의 능력과 주사위"></a>
-        <a href="assets/screens/08-map.webp"><img loading="lazy" src="assets/screens/08-map.webp" alt="심연 지도"></a>
-      </div>
-    </section>
-    <section id="studio" class="wrap section" aria-labelledby="studio-title">
-      <img src="assets/studio.webp" width="1600" height="900" loading="lazy" alt="달빛 아래 보랏빛 계곡을 바라보는 모험가와 Hobinary Studio 로고">
-      <div>
-        <h2 id="studio-title">Hobinary Studio</h2>
-        <p>작은 아이디어에서 시작되는 새로운 모험.</p>
-        <p>Hobinary Studio는 플레이어의 선택에 따라 매번 다른 이야기가 펼쳐지는 게임을 만드는 인디 게임 스튜디오입니다.</p>
-        <p>첫 원정은 어땠나요? 기억에 남은 순간이나 불편했던 점을 들려주세요.</p>
-        <button class="text-link" data-open="support">의견 보내기 <svg><use href="#out"/></svg></button>
       </div>
     </section>
   </main>
   <footer>
     <div class="wrap foot"><span>© 2026 Hobinary Studio</span>
-      <a href="https://sites.google.com/view/hobinarystudio-dice-of-abyss/privacy" target="_blank" rel="noopener">개인정보처리방침</a>
-      <a href="https://sites.google.com/view/hobinarystudio-dice-of-abyss/accountdeletion" target="_blank" rel="noopener">계정 삭제 안내</a>
+      <a href="/privacy/">개인정보처리방침</a>
+      <a href="/account-deletion/">계정 삭제 안내</a>
       <button data-open="support">고객지원</button>
       <a href="https://www.youtube.com/shorts/6QWD8BuTCSY" target="_blank" rel="noopener" aria-label="유튜브에서 심연의 주사위 영상 보기"><svg><use href="#youtube"/></svg></a>
     </div>
   </footer>
-  <dialog id="join" aria-labelledby="join-title">
-    <button class="icon close" aria-label="닫기"><svg><use href="#x"/></svg></button>
-    <p class="label">ANDROID</p><h2 id="join-title">비공개 테스트 참여</h2>
-    <p>아래 순서대로 진행해 주세요. 세 단계 모두 휴대폰의 Google Play와 <strong>같은 Google 계정</strong>을 사용하세요.</p>
-    <ol>
-      <li><a href="https://groups.google.com/g/dice-of-abyss-testers" target="_blank" rel="noopener">Google 그룹 가입하기<svg><use href="#out"/></svg></a></li>
-      <li><a href="https://play.google.com/apps/testing/com.hobinarystudio.diceofabyss" target="_blank" rel="noopener">테스터로 참여하기<svg><use href="#out"/></svg></a></li>
-      <li><a href="https://play.google.com/store/apps/details?id=com.hobinarystudio.diceofabyss" target="_blank" rel="noopener">Google Play에서 설치하기<svg><use href="#out"/></svg></a></li>
-    </ol>
-    <p class="note">앱이 보이지 않으면 그룹 가입과 테스트 참여가 반영될 때까지 잠시 기다렸다가 다시 열어 주세요.</p>
-  </dialog>
-  <dialog id="trailer" aria-label="심연의 주사위 트레일러">
-    <button class="icon close" aria-label="닫기"><svg><use href="#x"/></svg></button>
-    <video controls playsinline preload="none" poster="assets/poster.jpg" src="assets/dice-of-abyss.mp4" aria-label="게임 플레이 영상 30초, 배경 음악과 효과음"></video>
-    <a class="text-link" href="https://www.youtube.com/shorts/6QWD8BuTCSY" target="_blank" rel="noopener"><svg><use href="#youtube"/></svg> YouTube에서 쇼츠 보기</a>
-  </dialog>
   <dialog id="support" aria-labelledby="help-title">
     <button class="icon close" aria-label="닫기"><svg><use href="#x"/></svg></button>
     <p class="label">HOBINARY STUDIO</p><h2 id="help-title">문의하기</h2>
     <p>게임 문의, 버그 제보, 개선 아이디어를 보내 주세요. 오류가 발생했다면 기기 모델과 게임 버전, 오류 직전의 상황을 함께 적어 주세요.</p>
-    <a class="text-link" href="mailto:gametechdev.kyle@gmail.com?subject=%5BDice%20of%20Abyss%5D"><svg><use href="#mail"/></svg>gametechdev.kyle@gmail.com</a>
+    <a class="text-link" href="mailto:gametechdev.kyle@gmail.com"><svg><use href="#mail"/></svg>gametechdev.kyle@gmail.com</a>
     <div class="note">이메일에 비밀번호나 기기 광고 ID 등 민감한 정보는 포함하지 마세요.</div>
   </dialog>
-  <dialog id="viewer" aria-label="스크린샷 확대">
+  <dialog id="trailer-dice-of-abyss" aria-label="심연의 주사위 트레일러">
     <button class="icon close" aria-label="닫기"><svg><use href="#x"/></svg></button>
-    <img alt=""><div class="switches"><button class="icon prev" aria-label="이전 이미지"><svg><use href="#arrow"/></svg></button>
-    <span aria-live="polite"></span><button class="icon next" aria-label="다음 이미지"><svg><use href="#arrow"/></svg></button></div>
+    <video controls playsinline preload="none" poster="/assets/poster.jpg?v=c4" src="/assets/dice-of-abyss.mp4?v=c4" aria-label="심연의 주사위 30초 트레일러"></video>
+    <a class="text-link" href="https://www.youtube.com/shorts/6QWD8BuTCSY" target="_blank" rel="noopener"><svg><use href="#youtube"/></svg> YouTube에서 쇼츠 보기</a>
   </dialog>
 </body>
 </html>

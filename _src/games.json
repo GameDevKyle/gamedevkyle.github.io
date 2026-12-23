@@ -1,0 +1,13 @@
+[
+  {
+    "slug": "dice-of-abyss",
+    "name": "심연의 주사위",
+    "english": "Dice of Abyss",
+    "status": "Android 비공개 테스트",
+    "genre": "턴제 로그라이크 RPG",
+    "pitch": "네 영웅의 주사위를 굴려 심연의 20층에 도전하세요.",
+    "cover": "/assets/abyss.webp",
+    "share": "/assets/social.png",
+    "trailer": "/assets/dice-of-abyss.mp4?v=c4"
+  }
+]
