@@ -100,3 +100,6 @@ for (let i = 0; embers && i < 82; i++) {
     '%;--size:' + (i % 3 === 0 ? 2 : 1) + 'px;animation-delay:-' + i%10 + 's';
   embers.append(spark);
 }
+
+// Keep participation links from the news board and older bookmarks useful.
+if (location.hash === '#join') document.querySelector('dialog#join')?.showModal();

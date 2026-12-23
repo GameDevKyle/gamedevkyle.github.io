@@ -5,6 +5,9 @@ from html import escape
 from pathlib import Path
 from string import Template
 
+from sections import directory_row, policy_links, timeline
+from youtube_posts import board
+
 HERE = Path(__file__).resolve().parent
 
 
@@ -12,20 +15,26 @@ def source(name):
     return (HERE / name).read_text(encoding="utf-8").rstrip()
 
 
-def render(path, title, description, body, dialogs="", image="/assets/studio.webp", tab=""):
+def render(path, title, description, body, dialogs="", image="/assets/studio.webp", tab="", game=None, alias=None):
     selected = ' aria-current="page"'
     page = Template(source("base.html")).substitute(
         title=escape(title), description=escape(description), path=path, image=image,
         games=selected if tab == "games" else "", studio=selected if tab == "studio" else "",
+        news=selected if tab == "news" else "",
+        policies=policy_links(game) if game else '<a href="/policies/">게임별 개인정보·계정 안내</a>',
         body=body, dialogs=dialogs)
-    target = HERE.parent / path.strip("/") / "index.html"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(page + "\n", encoding="utf-8")
+    for url in [path] + ([alias] if alias else []):
+        target = HERE.parent / url.strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(page + "\n", encoding="utf-8")
 
 
 def games():
     cards, trailers = [], []
-    for game in json.loads(source("games.json")):
+    catalog = json.loads(source("games.json"))
+    if len({game["slug"] for game in catalog}) != len(catalog):
+        raise ValueError("Game slugs must be unique")
+    for game in catalog:
         slug = game["slug"]
         video = ""
         body = source(slug + ".html")
@@ -39,32 +48,45 @@ def games():
             dialogs += "\n" + trailer
             body = body.replace("$trailer", escape(game["trailer"]))
         cards.append(Template(source("card.html")).substitute(
-            video=video, **{k: escape(v) for k, v in game.items()}))
+            video=video, **{k: escape(v) for k, v in game.items() if isinstance(v, str)}))
         render(f"/games/{slug}/", game["name"] + " · " + game["english"] + " | Hobinary Studio",
-               game["pitch"] + " " + game["status"], body, dialogs, game["share"], "games")
+               game["pitch"] + " " + game["status"], body, dialogs, game["share"], "games", game)
+        for key in game["policies"]:
+            policy(game, key)
+    rows = "\n".join(directory_row(game) for game in catalog if game["policies"])
+    render("/policies/", "게임별 개인정보 안내 | Hobinary Studio",
+           "Hobinary Studio 게임별 개인정보 처리방침과 계정 삭제 안내입니다.",
+           Template(source("policies.html")).substitute(rows=rows))
     render("/", "Hobinary Studio | 게임", "Hobinary Studio의 게임과 트레일러, 테스트 참여 안내를 만나보세요.",
            Template(source("home.html")).substitute(cards="\n".join(cards)), "\n".join(trailers), tab="games")
 
 
-def policy(slug, description):
-    article = source(slug + ".html")
+def policy(game, key):
+    slug = game["slug"]
+    path = "/games/" + slug
+    article = source(f"policies/{slug}/{key}.html").replace("$gamePath", path)
+    name = escape(game["name"])
     title = re.search(r"<h1>(.+)</h1>", article).group(1)
     links = "\n".join(f'<a href="#{key}">{text}</a>'
                       for key, text in re.findall(r'<h2 id="([^"]+)">(.+)</h2>', article))
     body = f'''    <div class="wrap policy">
-      <aside><a class="back" href="/games/dice-of-abyss/">‹ 심연의 주사위</a>
+      <aside><a class="back" href="{path}/">‹ {name}</a>
         <details open><summary>목차</summary>{links}</details>
       </aside>
       <article>{article}
         <a class="text-link" href="#top">맨 위로 ↑</a>
       </article>
     </div>'''
-    render(f"/{slug}/", title + " | 심연의 주사위 · Hobinary Studio", description, body)
+    # Existing Play and in-app URLs must still work without scripts or redirects.
+    alias = f"/{key}/" if slug == "dice-of-abyss" else None
+    render(f"{path}/{key}/", title + " | " + game["name"] + " · Hobinary Studio",
+           game["name"] + " " + title, body, image=game["share"], tab="games", game=game, alias=alias)
 
 
 if __name__ == "__main__":
     games()
-    render("/studio/", "스튜디오 소개 | Hobinary Studio", "작은 아이디어에서 시작되는 새로운 모험.",
-           source("studio.html"), tab="studio")
-    policy("privacy", "심연의 주사위의 개인정보 이용 목적, 보관 기간 및 이용자의 권리와 문의 방법입니다.")
-    policy("account-deletion", "심연의 주사위 게임 계정과 데이터를 앱 또는 이메일로 삭제하는 방법입니다.")
+    history = timeline(json.loads(source("history.json")))
+    render("/studio/", "스튜디오 소개 | Hobinary Studio", "Hobinary Studio 소개와 연혁입니다.",
+           Template(source("studio.html")).substitute(history=history), tab="studio")
+    render("/news/", "소식 | Hobinary Studio", "게임 소식과 Hobinary Studio 유튜브 채널을 만나보세요.",
+           Template(source("news.html")).substitute(posts=board(json.loads(source("posts.json")))), tab="news")

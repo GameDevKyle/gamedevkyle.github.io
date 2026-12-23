@@ -8,6 +8,7 @@
     "pitch": "네 영웅의 주사위를 굴려 심연의 20층에 도전하세요.",
     "cover": "/assets/abyss.webp",
     "share": "/assets/social.png",
+    "policies": ["privacy", "account-deletion"],
     "trailer": "/assets/dice-of-abyss.mp4?v=c4"
   }
 ]

@@ -173,7 +173,7 @@ main{flex:1}
 .panorama img{display:block;width:100%;height:clamp(320px,32vw,560px);max-width:1900px;object-fit:cover;object-position:50% 72%;margin:auto}
 #games{position:relative;background:linear-gradient(#1b102b,transparent 80%)}
 #games .section{padding-top:clamp(38px,4vw,64px)}
-#catalog-title,#studio-title,.policy h1{font-size:clamp(27px,3.1vw,43px);margin:0;letter-spacing:-.055em;line-height:1.4;text-shadow:none}
+#catalog-title,#studio-title,.policy h1,.documents h1,.news h1{font-size:clamp(27px,3.1vw,43px);margin:0;letter-spacing:-.055em;line-height:1.4;text-shadow:none}
 #catalog-title{margin-bottom:26px;display:flex;align-items:center;gap:24px;font-size:clamp(26px,2.45vw,35px)}
 #catalog-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#684260,transparent)}
 .catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:28px}
@@ -191,7 +191,7 @@ main{flex:1}
 .summary{margin:16px 0 24px;color:#e0d6e9;line-height:1.8}
 .game-card .actions{margin-top:auto;flex-wrap:wrap}
 .game-card .button{height:48px}
-#studio{min-height:calc(100dvh - var(--header) - 94px);border:0}
+#studio{border:0}
 #studio .text-link{display:inline-flex;margin-right:20px}
 body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transparent 60%),#0c0715}
 @media(min-width:881px){
@@ -245,3 +245,84 @@ body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transpar
   .policy h2{font-size:22px}
   .policy .edition{font-size:14px}
 }
+
+/* Studio history */
+#history{padding-bottom:80px}
+#history .section-head{gap:26px}
+#history h2{font-size:clamp(24px,2.3vw,32px)}
+#history .section-head:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,#624060,transparent)}
+.year{display:grid;grid-template-columns:21% 1fr;margin:34px 0 0}
+.year h3{margin:0;color:var(--gold);font:700 clamp(27px,3vw,42px)/1.1 var(--pixel)}
+.year ul{margin:0;padding:0;list-style:none}
+.year li{position:relative;display:grid;grid-template-columns:90px 1fr;align-items:baseline;padding:5px 0 23px 35px}
+.year li:not(:last-child):before{content:"";position:absolute;left:0;top:18px;height:100%;width:1px;background:#664559}
+.year li:after{content:"";position:absolute;top:14px;left:-4px;width:9px;height:9px;background:#ffcc77;transform:rotate(45deg);box-shadow:0 0 16px #ef983b88}
+.year time{font:700 15px var(--pixel);color:#d6b6f4}
+.year li svg{height:15px;width:15px;margin-left:4px;vertical-align:middle;color:var(--gold)}
+.year a:hover,.documents h2 a:hover,.handle:hover{color:var(--gold)}
+
+/* Policy directory */
+.documents,.news{max-width:1080px}
+.documents>p{margin:14px 0 40px;color:#cfc5db}
+.documents article{display:flex;align-items:center;gap:24px;border-top:1px solid var(--line);padding:30px 0}
+.documents article img{width:100px;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.documents article h2{font-size:24px}
+.documents article div{margin-left:auto;display:flex;flex-wrap:wrap;gap:20px}
+.documents article div a{color:var(--gold);text-underline-offset:5px;text-decoration:underline}
+.documents article div a:hover{color:var(--paper)}
+
+/* News and official YouTube channel */
+.news-layout{display:grid;grid-template-columns:1fr 32%;gap:6%;margin-top:40px;align-items:start}
+#youtube-channel{grid-column:2;grid-row:1;overflow:hidden;border:1px solid #483050;border-radius:14px;background:#1c122b;scroll-margin-top:22px}
+.channel-banner{width:100%;display:block;height:auto}
+#youtube-channel>div{padding:24px}
+#youtube-channel h2{display:flex;align-items:center;gap:8px;font-size:clamp(17px,1.65vw,22px)}
+#youtube-channel h2 svg{color:#ff6571;width:26px;height:26px}
+.handle{color:#cab9d7;font-size:14px;display:inline-block;margin-top:5px}
+.news p{font-size:16px;line-height:1.8;color:#d9cde2;margin-top:14px}
+.news .category{color:var(--gold);margin:0;font-weight:700;font-size:14px}
+.news h2{font-size:clamp(22px,2vw,28px);line-height:1.45}
+.news .text-link{font-size:15px;margin-top:16px}
+.news a+a.text-link{margin-top:10px}
+.board{grid-column:1;grid-row:1}
+.board article{display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:center;padding:32px 0;border-block-start:1px solid var(--line)}
+.board img{width:100%;border:1px solid #4f385b;border-radius:12px;aspect-ratio:1;object-fit:cover}
+.board #trailer img{object-position:50% 36%}
+.board h2{margin-top:6px}
+@media(max-width:880px){
+  .news-layout{display:flex;flex-direction:column;gap:32px}
+  #youtube-channel{display:grid;grid-template-columns:40% 1fr;align-items:center}
+  .channel-banner{height:100%;object-fit:cover;min-height:0}
+  .board{width:100%}
+  .documents article{display:grid;grid-template-columns:80px 1fr;gap:12px 18px}
+  .documents article img{width:80px;grid-row:span 2}
+  .documents article div{margin:0;gap:10px 20px;font-size:14px}
+  .documents article h2{font-size:21px}
+  .year li{grid-template-columns:68px 1fr;padding-left:23px}
+}
+@media(max-width:600px){
+  .news-layout{margin-top:22px;gap:24px}
+  #youtube-channel{display:block;width:100%}
+  #youtube-channel>div{padding:20px}
+  .channel-banner{height:auto;aspect-ratio:2.85}
+  .news p{font-size:15px;margin-top:10px}
+  .news .text-link{display:inline-flex;margin-right:13px;font-size:14px;gap:4px}
+  .board article{align-items:start;grid-template-columns:24% 1fr;gap:14px;padding:24px 0}
+  .board article div{display:contents}
+  .board img{grid-row:span 2}
+  .board h2{font-size:20px;margin:0}
+  .board .category{align-self:end}
+  .board article p:not(.category),.board .text-link{grid-column:1/-1;margin:0}
+  .year{display:block;margin-top:24px}
+  .year ul{margin:20px 0 0 5px}
+  .year li{font-size:15px;grid-template-columns:58px 1fr;padding-left:20px}
+  .year time{font-size:13px}
+  #history{padding-bottom:36px}
+  .documents article{grid-template-columns:54px 1fr}
+  .documents article img{width:54px;grid-row:auto}
+  .documents article div{grid-column:1/-1}
+  .documents>p{margin-bottom:24px}
+}
+.board .community-post{display:block}
+.excerpt{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
+.news .community-post .text-link{margin-top:15px}
