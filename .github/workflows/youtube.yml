@@ -1,0 +1,34 @@
+name: Sync public YouTube updates
+on:
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/youtube.yml', '_src/sync_channel.py']
+permissions:
+  contents: write
+  pages: write
+concurrency: youtube-sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - run: python3 _src/sync_channel.py
+      - name: Publish changed listings
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 _src/build.py
+          git add _src/channel.json games/*/index.html news/index.html
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m '공식 유튜브 공개 목록 갱신'
+            git push origin HEAD:main
+            gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+          fi
