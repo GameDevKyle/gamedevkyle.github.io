@@ -5,10 +5,35 @@
     "english": "Dice of Abyss",
     "status": "Android 비공개 테스트",
     "genre": "턴제 로그라이크 RPG",
-    "pitch": "네 영웅의 주사위를 굴려 심연의 20층에 도전하세요.",
+    "pitch": "네 영웅의 주사위 중 어떤 눈을 남길까요? 적의 대열을 뚫고 심연 20층까지 내려가세요.",
     "cover": "/assets/abyss.webp",
     "share": "/assets/social.png",
-    "policies": ["privacy", "account-deletion"],
+    "policies": [
+      "privacy",
+      "account-deletion"
+    ],
     "trailer": "/assets/dice-of-abyss.mp4?v=c4"
+  },
+  {
+    "slug": "the-forsaken-dawn",
+    "name": "버림받은 여명",
+    "english": "The Forsaken Dawn",
+    "status": "프로토타입 개발 중",
+    "genre": "1인용 모바일 텍스트 RPG",
+    "pitch": "태양이 사라진 지 73일. 주사위를 굴려 잿빛 관문 너머 마지막 불빛을 찾아가세요.",
+    "cover": "/assets/dawn.webp",
+    "share": "/assets/dawn.webp",
+    "policies": []
+  },
+  {
+    "slug": "era-of-chaos",
+    "name": "Era of Chaos",
+    "english": "The Invasion",
+    "status": "베타 테스트 중",
+    "genre": "다크 판타지 방치형 텍스트 RPG",
+    "pitch": "접속을 쉬는 동안에도 사냥은 계속됩니다. 장비를 다듬고 동료와 레이드에 도전하세요.",
+    "cover": "/assets/chaos.webp",
+    "share": "/assets/chaos.webp",
+    "policies": []
   }
 ]
