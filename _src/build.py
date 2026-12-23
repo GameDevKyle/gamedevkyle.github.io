@@ -7,6 +7,7 @@ from string import Template
 
 from sections import directory_row, policy_links, timeline
 from youtube_posts import board
+from channel import game_section, listings
 
 HERE = Path(__file__).resolve().parent
 
@@ -29,9 +30,8 @@ def render(path, title, description, body, dialogs="", image="/assets/studio.web
         target.write_text(page + "\n", encoding="utf-8")
 
 
-def games():
+def games(catalog, feed):
     cards, trailers = [], []
-    catalog = json.loads(source("games.json"))
     if len({game["slug"] for game in catalog}) != len(catalog):
         raise ValueError("Game slugs must be unique")
     for game in catalog:
@@ -47,6 +47,7 @@ def games():
             trailers.append(trailer)
             dialogs += "\n" + trailer
             body = body.replace("$trailer", escape(game["trailer"]))
+        body += game_section(feed, catalog, game)
         cards.append(Template(source("card.html")).substitute(
             video=("\n                " + video if video else ""), **{k: escape(v) for k, v in game.items() if isinstance(v, str)}))
         render(f"/games/{slug}/", game["name"] + (": " if game["name"].isascii() else " · ") + game["english"] + " | Hobinary Studio",
@@ -84,9 +85,12 @@ def policy(game, key):
 
 
 if __name__ == "__main__":
-    games()
+    catalog = json.loads(source("games.json"))
+    feed = json.loads(source("channel.json"))
+    games(catalog, feed)
+    posts = [p for p in json.loads(source("posts.json")) if p["id"] not in feed.get("posts", {})]
     history = timeline(json.loads(source("history.json")))
     render("/studio/", "스튜디오 소개 | Hobinary Studio", "Hobinary Studio 소개와 연혁입니다.",
            Template(source("studio.html")).substitute(history=history), tab="studio")
     render("/news/", "소식 | Hobinary Studio", "게임 소식과 Hobinary Studio 유튜브 채널을 만나보세요.",
-           Template(source("news.html")).substitute(posts=board(json.loads(source("posts.json")))), tab="news")
+           Template(source("news.html")).substitute(channel=listings(feed, catalog), posts=board(posts)), tab="news")

@@ -24,4 +24,12 @@ python3 -m http.server 8554 --bind 127.0.0.1
 
 - `_src/history.json`에 주요 이정표의 연월(YYYY-MM)과 제목, 선택 사항인 링크를 추가합니다. 최신 기록부터 연도별로 표시합니다.
 - 홈페이지 공지와 채널 소개는 `_src/news.html`에서 관리합니다. 유튜브 게시글은 `_src/posts.json`의 공개 글만 표시합니다. 각 항목에 유튜브 게시물 ID인 `id`, 시간대가 있는 게시 시각 `published`, 본문 `text`를 넣습니다.
-- [YouTube posts.list](https://developers.google.com/youtube/data/reference/rest/v3/posts/list)는 승인된 프로젝트만 이용할 수 있습니다. 승인 후 로컬 환경 변수 `YOUTUBE_API_KEY`에 키를 설정하고 `python3 _src/youtube_posts.py`를 실행하면 채널의 공개 게시물 최대 10건으로 파일을 갱신합니다. 키는 저장소에 넣지 않습니다. 요청이 실패하면 기존 파일이 유지됩니다. 위 빌드 절차를 거쳐 소식 페이지를 검토하고 게시합니다. 현재 예약 동기화는 사용하지 않습니다.
+- [YouTube posts.list](https://developers.google.com/youtube/data/reference/rest/v3/posts/list)는 승인된 프로젝트만 이용할 수 있습니다. 승인 후 로컬 환경 변수 `YOUTUBE_API_KEY`에 키를 설정하고 `python3 _src/youtube_posts.py`를 실행하면 채널의 공개 게시물 최대 10건으로 파일을 갱신합니다. 키는 저장소에 넣지 않습니다. 요청이 실패하면 기존 파일이 유지됩니다. 위 빌드 절차를 거쳐 소식 페이지를 검토하고 게시합니다. 이 API 방식은 선택 사항입니다.
+
+### 유튜브 자동 동기화
+
+GitHub Actions의 Sync public YouTube updates가 6시간마다 공개 채널의 동영상, 쇼츠, 게시물 각 탭의 첫 화면을 읽습니다. Actions에서 수동 실행할 수도 있습니다. 로그인이나 API 키가 필요하지 않습니다. 공개 페이지 구조가 바뀌거나 접근이 차단되면 해당 탭의 기존 목록을 유지합니다. 모든 탭 조회가 실패하면 작업이 실패합니다. 비공개 전환이나 삭제 후 탭 자체가 사라진 경우에는 캐시를 직접 확인하세요.
+
+- 원본 목록은 `_src/channel.json`에 저장합니다. 게시물은 최대 2,000자까지 저장합니다. 목록이 변경되면 HTML을 다시 만들고 GitHub Pages 빌드를 요청합니다.
+- `_src/channel.py`에서 영상 제목과 게시물 본문을 게임 이름과 slug에 대조합니다. 공백, 문장 부호와 대소문자를 무시합니다. 관련 게임을 찾지 못한 항목은 소식에만 표시합니다.
+- 첫 트레일러와 모집 글은 ID별로 요약문과 이미지를 지정했습니다. 모집 종료 또는 조건 변경 시 이 요약문과 테스트 안내도 함께 수정하세요.

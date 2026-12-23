@@ -27,7 +27,14 @@ def entries(data, tab):
     meta = data['metadata']['channelMetadataRenderer']
     if meta['vanityChannelUrl'].rstrip('/').lower().split('/')[-1] != '@hobinarystudio':
         raise ValueError('Different channel')
-    selected = next(row['tabRenderer'] for row in data['contents']['twoColumnBrowseResultsRenderer']['tabs']
+    tabs = data['contents']['twoColumnBrowseResultsRenderer']['tabs']
+    available = {row.get('tabRenderer', {}).get('endpoint', {}).get('commandMetadata', {})
+                 .get('webCommandMetadata', {}).get('url', '').split('?')[0].split('/')[-1]
+                 for row in tabs}
+    if tab not in available and available.intersection({'posts', 'shorts', 'videos'}):
+        print(f'::notice::No {tab} tab on the public channel')
+        return {}
+    selected = next(row['tabRenderer'] for row in tabs
                     if row.get('tabRenderer', {}).get('selected'))
     if selected['endpoint']['commandMetadata']['webCommandMetadata']['url'].split('?')[0].split('/')[-1] != tab:
         raise ValueError('Tab unavailable')
@@ -65,7 +72,10 @@ def main():
                 html = response.read().decode()
             start = html.split('var ytInitialData = ', 1)[1]
             data, _ = json.JSONDecoder().raw_decode(start)
-            cache[tab] = entries(data, tab)
+            items = entries(data, tab)
+            if not items:
+                continue
+            cache[tab] = items
             count += 1
             print(tab, len(cache[tab]))
         except Exception as exc:
