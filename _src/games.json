@@ -50,7 +50,11 @@
     "pitch": "접속을 쉬는 동안에도 사냥은 계속됩니다. 장비를 다듬고 동료와 레이드에 도전하세요.",
     "cover": "/assets/chaos.webp",
     "share": "/assets/chaos.webp",
-    "policies": [],
+    "policies": [
+      "terms",
+      "privacy",
+      "account-deletion"
+    ],
     "release": "정식 출시일 미발표",
     "updates": [
       {

@@ -3,7 +3,7 @@ from datetime import datetime
 from html import escape
 from itertools import groupby
 
-LABELS = {"privacy": "개인정보처리방침", "account-deletion": "계정 삭제 안내"}
+LABELS = {"terms": "이용약관", "privacy": "개인정보처리방침", "account-deletion": "계정 삭제 안내"}
 
 
 def policy_links(game):

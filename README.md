@@ -1,6 +1,6 @@
 # Hobinary Studio
 
-[스튜디오 소개와 연혁](https://gamedevkyle.github.io/studio/) · [게임 목록](https://gamedevkyle.github.io/) · [소식](https://gamedevkyle.github.io/news/) · [게임별 개인정보 안내](https://gamedevkyle.github.io/policies/)
+[스튜디오 소개와 연혁](https://gamedevkyle.github.io/studio/) · [게임 목록](https://gamedevkyle.github.io/) · [소식](https://gamedevkyle.github.io/news/) · [게임별 약관·개인정보 안내](https://gamedevkyle.github.io/policies/)
 
 GitHub Pages에서 루트 경로로 서비스하는 정적 사이트입니다. 공통 레이아웃과 본문은 `_src/`에서 수정합니다. Python 3 표준 라이브러리로 HTML을 만든 뒤 변경된 소스와 생성된 HTML을 함께 커밋합니다.
 
@@ -16,7 +16,9 @@ python3 -m http.server 8554 --bind 127.0.0.1
 3. 영상이 있으면 trailer 경로와 `_src/{slug}.trailer.html`을 추가합니다. 대화상자 ID는 `trailer-{slug}`로 지정합니다. 영상이 없으면 trailer 키를 생략합니다.
 4. 빌드 후 홈과 `/games/{slug}/`에서 모바일과 데스크톱 화면을 확인합니다. 새 게임에 적용되는 개인정보 처리방침과 삭제 절차를 별도로 검토합니다.
 
-각 게임의 `policies` 목록에는 해당 게임에 적용하는 문서만 지정합니다. 지원하는 키는 `privacy`와 `account-deletion`입니다. 원문 파일을 `_src/policies/{slug}/{key}.html`에 두면 `/games/{slug}/{key}/`에 게시됩니다. 문서끼리 링크할 때는 `$gamePath/privacy/`와 `$gamePath/account-deletion/`을 사용합니다. 문서가 없으면 빌드가 실패합니다. 다른 게임의 문서를 대신 사용하지 않습니다.
+각 게임의 `policies` 목록에는 해당 게임에 적용하는 문서만 지정합니다. 지원하는 키는 `terms`(이용약관), `privacy`, `account-deletion`입니다. 원문 파일을 `_src/policies/{slug}/{key}.html`에 두면 `/games/{slug}/{key}/`에 게시됩니다. 문서끼리 링크할 때는 `$gamePath/privacy/`와 `$gamePath/account-deletion/`을 사용합니다. 문서가 없으면 빌드가 실패합니다. 다른 게임의 문서를 대신 사용하지 않습니다.
+
+Era of Chaos의 세 문서는 게임 안 약관·방침과 같은 글입니다. 게임의 약관이나 방침이 바뀌어 배포되면 이 문서도 함께 고칩니다.
 
 이전 `/privacy/`와 `/account-deletion/`은 기존 설치 버전과 스토어에서 계속 열리도록 심연의 주사위 문서를 직접 제공합니다. AdMob용 `app-ads.txt`는 사이트 루트에 유지합니다.
 

@@ -22,7 +22,7 @@ def render(path, title, description, body, dialogs="", image="/assets/studio.web
         title=escape(title), description=escape(description), path=path, image=image,
         games=selected if tab == "games" else "", studio=selected if tab == "studio" else "",
         news=selected if tab == "news" else "",
-        policies=policy_links(game) if game and game["policies"] else '<a href="/policies/">게임별 개인정보·계정 안내</a>',
+        policies=policy_links(game) if game and game["policies"] else '<a href="/policies/">게임별 약관·개인정보 안내</a>',
         body=body, dialogs=dialogs)
     for url in [path] + ([alias] if alias else []):
         target = HERE.parent / url.strip("/") / "index.html"
@@ -65,8 +65,8 @@ def games(catalog, feed):
         for key in game["policies"]:
             policy(game, key)
     rows = "\n".join(directory_row(game) for game in catalog if game["policies"])
-    render("/policies/", "게임별 개인정보 안내 | Hobinary Studio",
-           "Hobinary Studio 게임별 개인정보 처리방침과 계정 삭제 안내입니다.",
+    render("/policies/", "게임별 약관·개인정보 안내 | Hobinary Studio",
+           "Hobinary Studio 게임별 이용약관, 개인정보 처리방침과 계정 삭제 안내입니다.",
            Template(source("policies.html")).substitute(rows=rows))
     render("/", "Hobinary Studio | 게임", "심연의 주사위, 버림받은 여명, Era of Chaos: The Invasion을 만나보세요.",
            Template(source("home.html")).substitute(cards="\n".join(cards)), "\n".join(trailers), tab="games")
