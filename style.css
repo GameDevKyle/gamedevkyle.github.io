@@ -350,3 +350,32 @@ body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transpar
   .card-copy{padding:18px}
   .game-card .button{font-size:13px;gap:5px;padding:0 3px}
 }
+
+/* Era of Chaos */
+.invasion .hero{background:#100911}
+.invasion .art{inset:0 0 0 auto;transform:none;width:82%;mask-image:linear-gradient(90deg,transparent,#000 45%)}
+.invasion .art img{height:100%;object-fit:cover;object-position:44% 45%;mask-image:none}
+.invasion .hero:before{background:linear-gradient(90deg,#100911 4%,#100911db 25%,transparent 54%),linear-gradient(0deg,#100911ab,transparent 23%)}
+.invasion h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(52px,6.6vw,98px);letter-spacing:-.055em;line-height:1.05;text-shadow:0 2px #ac602e,0 4px #591d16,0 6px 22px #000}
+.invasion .intro{text-shadow:0 2px 6px #0a0307}
+.invasion .eyebrow{letter-spacing:.34em}
+.invasion .secondary{background:#211218de;border-color:#976449}
+.invasion .features{background:linear-gradient(#28131a,#140e1c)}
+.invasion .jewel i{width:clamp(52px,5vw,74px);height:clamp(52px,5vw,74px);background:#090508;border:1px solid #ad7343;border-radius:50%;transform:none;box-shadow:0 0 0 3px #1d1016,0 0 0 4px #674024}
+.invasion .jewel i:before{content:"";display:block;width:100%;height:100%;background:url(/assets/era-crest.webp) center/contain;border-radius:50%}
+.invasion .perks img{filter:drop-shadow(0 4px 6px #100509)}
+@media(min-width:701px) and (max-width:1000px){
+  .invasion .art{width:74%;mask-image:linear-gradient(90deg,transparent,#000 46%)}
+  .invasion .intro{padding-block:50px}
+  .invasion .pitch{font-size:14px}
+  .invasion .button{padding-inline:13px}
+}
+@media(max-width:700px){
+  .invasion .art{inset:0 0 auto;width:100%;height:min(85vw,410px);mask-image:linear-gradient(#000 64%,transparent)}
+  .invasion .hero:before{background:none}
+  .invasion .intro{padding:min(74vw,353px) 0 64px}
+  .invasion h1{font-size:min(13vw,70px);margin:14px 0 18px}
+  .invasion .eyebrow{letter-spacing:.24em}
+  .invasion .jewel i{width:56px;height:56px}
+  .invasion .perks{padding-top:22px}
+}
