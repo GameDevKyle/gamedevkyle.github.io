@@ -29,8 +29,8 @@
     "status": "프로토타입 개발 중",
     "genre": "1인용 모바일 텍스트 RPG",
     "pitch": "태양이 사라진 지 73일. 주사위를 굴려 잿빛 관문 너머 마지막 불빛을 찾아가세요.",
-    "cover": "/assets/dawn.webp",
-    "share": "/assets/dawn.webp",
+    "cover": "/assets/dawn-gate.webp",
+    "share": "/assets/dawn-gate.webp",
     "policies": [],
     "release": "정식 출시일 미발표",
     "updates": [
@@ -48,8 +48,8 @@
     "status": "베타 테스트 중",
     "genre": "다크 판타지 방치형 텍스트 RPG",
     "pitch": "접속을 쉬는 동안에도 사냥은 계속됩니다. 장비를 다듬고 동료와 레이드에 도전하세요.",
-    "cover": "/assets/era-invasion.webp",
-    "share": "/assets/era-invasion.webp",
+    "cover": "/assets/era-eclipse.webp",
+    "share": "/assets/era-eclipse.webp",
     "policies": [
       "terms",
       "privacy",
