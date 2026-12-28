@@ -39,7 +39,7 @@ def listings(feed, catalog, game=None):
             url = ROOT + PATHS[kind] + key
             title, _, summary = content.partition('\n')
             anchor = 'yt-' + key
-            image = related[0]['cover'] if related else '/assets/studio.webp'
+            image = related[0]['cover'] if related else '/assets/studio-morning.webp'
             action = ''
             if key == BETA:
                 anchor, image = 'beta', '/assets/screens/dice-of-abyss/party.webp'

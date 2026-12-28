@@ -16,7 +16,7 @@ def source(name):
     return (HERE / name).read_text(encoding="utf-8").rstrip()
 
 
-def render(path, title, description, body, dialogs="", image="/assets/studio.webp", tab="", game=None, alias=None):
+def render(path, title, description, body, dialogs="", image="/assets/studio-morning.webp", tab="", game=None, alias=None):
     selected = ' aria-current="page"'
     page = Template(source("base.html")).substitute(
         title=escape(title), description=escape(description), path=path, image=image,
@@ -100,8 +100,13 @@ if __name__ == "__main__":
     games(catalog, feed)
     posts = [p for p in json.loads(source("posts.json")) if p["id"] not in feed.get("posts", {})]
     history = timeline(json.loads(source("history.json")))
+    featured = "\n".join(
+        f'<a href="/games/{escape(g["slug"])}/"><span class="cover"><img src="{escape(g["cover"])}" alt=""></span>'
+        f'<strong>{escape(g["name"])} <svg aria-hidden="true"><use href="#arrow"/></svg></strong></a>'
+        for g in catalog
+    )
     render("/", "스튜디오 소개 | Hobinary Studio", "Hobinary Studio 소개와 연혁입니다.",
-           Template(source("studio.html")).substitute(history=history), tab="studio", alias="/studio/")
+           Template(source("studio.html")).substitute(history=history, featured=featured), tab="studio", alias="/studio/")
     updates = "\n".join(progress(game, overview=True) for game in catalog if game.get("updates"))
     render("/news/", "소식 | Hobinary Studio", "게임 소식과 Hobinary Studio 유튜브 채널을 만나보세요.",
            Template(source("news.html")).substitute(updates=updates, channel=listings(feed, catalog), posts=board(posts)), tab="news")
