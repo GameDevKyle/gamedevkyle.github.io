@@ -68,7 +68,7 @@ def games(catalog, feed):
     render("/policies/", "게임별 약관·개인정보 안내 | Hobinary Studio",
            "Hobinary Studio 게임별 이용약관, 개인정보 처리방침과 계정 삭제 안내입니다.",
            Template(source("policies.html")).substitute(rows=rows))
-    render("/", "Hobinary Studio | 게임", "심연의 주사위, 버림받은 여명, Era of Chaos: The Invasion을 만나보세요.",
+    render("/games/", "Hobinary Studio | 게임", "심연의 주사위, 버림받은 여명, Era of Chaos: The Invasion을 만나보세요.",
            Template(source("home.html")).substitute(cards="\n".join(cards)), "\n".join(trailers), tab="games")
 
 
@@ -100,8 +100,8 @@ if __name__ == "__main__":
     games(catalog, feed)
     posts = [p for p in json.loads(source("posts.json")) if p["id"] not in feed.get("posts", {})]
     history = timeline(json.loads(source("history.json")))
-    render("/studio/", "스튜디오 소개 | Hobinary Studio", "Hobinary Studio 소개와 연혁입니다.",
-           Template(source("studio.html")).substitute(history=history), tab="studio")
+    render("/", "스튜디오 소개 | Hobinary Studio", "Hobinary Studio 소개와 연혁입니다.",
+           Template(source("studio.html")).substitute(history=history), tab="studio", alias="/studio/")
     updates = "\n".join(progress(game, overview=True) for game in catalog if game.get("updates"))
     render("/news/", "소식 | Hobinary Studio", "게임 소식과 Hobinary Studio 유튜브 채널을 만나보세요.",
            Template(source("news.html")).substitute(updates=updates, channel=listings(feed, catalog), posts=board(posts)), tab="news")

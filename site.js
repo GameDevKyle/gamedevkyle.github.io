@@ -21,7 +21,7 @@ document.addEventListener('keydown', event => {
 const toc = $('.policy details');
 if (toc && matchMedia('(max-width: 880px)').matches) toc.open = false;
 if (location.pathname === '/') {
-  if (location.hash === '#studio') location.replace('/studio/');
+  if (location.hash === '#games') location.replace('/games/#games');
   if (['#screens','#game','#join'].includes(location.hash)) {
     location.replace('/games/dice-of-abyss/' + location.hash);
   }
