@@ -1,11 +1,6 @@
 name: Studio change check
 on:
-  schedule:
-    - cron: '47 */6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/studio/**', '.github/workflows/studio.yml']
 permissions:
   contents: write
   pages: write

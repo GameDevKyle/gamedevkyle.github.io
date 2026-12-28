@@ -1,11 +1,6 @@
 name: Sync public YouTube updates
 on:
-  schedule:
-    - cron: '23 */6 * * *'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['.github/workflows/youtube.yml', '_src/sync_channel.py']
 permissions:
   contents: write
   pages: write
