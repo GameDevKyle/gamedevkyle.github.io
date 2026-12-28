@@ -77,7 +77,8 @@ if (rail) {
   function railStatus() {
     const i = Math.round(rail.scrollLeft / step());
     const visible = Math.round(rail.clientWidth / step());
-    $('#position').textContent = (i+1) + '–' + Math.min(i+visible, images.length) + ' / ' + images.length;
+    const range = visible === 1 ? i + 1 : (i + 1) + '–' + Math.min(i + visible, images.length);
+    $('#position').textContent = range + ' / ' + images.length;
     $('#screens .prev').disabled = rail.scrollLeft <= 1;
     $('#screens .next').disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 1;
   }

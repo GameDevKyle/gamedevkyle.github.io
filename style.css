@@ -390,3 +390,21 @@ body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transpar
   .invasion .jewel i{width:56px;height:56px}
   .invasion .perks{padding-top:22px}
 }
+
+/* Dice of Abyss uses wide captures. Keep the full playfield in view at every size. */
+.abyss-gallery .section-head{margin-bottom:12px}
+.abyss-gallery .gallery-note{margin-bottom:22px;font-size:15px;color:#c4b9d2}
+.abyss-gallery .rail{grid-auto-columns:calc((100% - var(--gap))/2)}
+.abyss-gallery .rail img{aspect-ratio:844/390;height:auto;transform:none}
+#viewer.abyss-viewer{width:min(94vw,calc((94dvh - 116px)*844/390),1688px)}
+#viewer.abyss-viewer img{width:100%;height:auto;aspect-ratio:844/390}
+#viewer.abyss-viewer span{text-align:center;line-height:1.4}
+@media(max-width:880px){
+  .abyss-gallery .rail{grid-auto-columns:100%}
+  .abyss-gallery .gallery-note{font-size:14px}
+}
+@media(max-height:460px){
+  #viewer.abyss-viewer{width:min(94vw,calc((94dvh - 94px)*844/390));padding-top:40px}
+  #viewer.abyss-viewer .icon{width:36px;height:36px}
+  #viewer.abyss-viewer .switches{margin-top:6px}
+}
