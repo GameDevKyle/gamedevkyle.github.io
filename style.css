@@ -14,7 +14,7 @@ header{height:var(--header);position:sticky;top:0;background:#fff;border-bottom:
 .bar,.brand,nav,.contact,.foot,.actions,.button,.switches,.icon,.section-head,.perks article,.eyebrow,.text-link{display:flex;align-items:center}
 .bar{height:100%;justify-content:space-between}
 .brand{font-size:22px;gap:12px;letter-spacing:-.055em;white-space:nowrap}
-.crest{display:block;width:42px;height:40px;background:url(assets/hobinary.webp) center 49%/148% auto;clip-path:polygon(3% 0,97% 0,97% 24%,92% 24%,92% 80%,97% 80%,97% 100%,64% 100%,64% 74%,54% 65%,44% 65%,35% 74%,35% 100%,3% 100%,3% 80%,8% 80%,8% 24%,3% 24%)}
+.crest{display:block;flex:none;width:46px;aspect-ratio:1;border-radius:20%;background:url(assets/hobinary.webp) center/contain no-repeat}
 nav{height:100%;gap:48px;position:absolute;left:50%;transform:translateX(-50%)}
 nav a{position:relative;display:grid;align-items:center;height:100%;font-size:15px;font-weight:600;color:var(--muted)}
 nav a[aria-current],nav a:hover,.foot a:hover,.foot button:hover{color:var(--accent)}
@@ -121,7 +121,7 @@ dialog .film-note{margin:9px 0 0;text-align:center;font-size:14px;color:white}
 }
 @media(max-width:700px){
   :root{--header:62px}.wrap{width:90%}
-  .brand{font-size:17px;gap:8px}.crest{width:34px;height:33px}
+  .brand{font-size:17px;gap:8px}.crest{width:38px}
   .contact{border:0;background:none;padding:10px 5px;gap:6px;font-size:13px}
   .toggle{margin-right:-7px;margin-left:6px}
   .hero .wrap{min-height:0;justify-content:center;text-align:center}
@@ -429,18 +429,20 @@ main{flex:1}
 /* Detail pages carry the title's palette through the gallery and release notes. */
 main:has(:where(#game)){
   --accent:#67419a;--ink:#261c39;--muted:#594f69;--line:#ded6ec;
-  --tint:#f8f6fd;--night:#231339;--light:#ffda80;
+  --glow:#6632a1;--mist:#dcc6ff;--tint:#f6efff;--night:#231339;--light:#ffda80;
   --seal:url(/assets/roll.svg);--landscape:url(/assets/abyss.webp);
-  background:linear-gradient(var(--tint),var(--bg) 78%);
+  background:
+    radial-gradient(ellipse 75% 35% at 95% 100%,var(--mist),transparent),
+    linear-gradient(135deg,var(--mist) 18%,var(--tint) 66%);
 }
 main:has(.ashen){
   --accent:#805326;--ink:#322b25;--muted:#60584d;--line:#e1d6c4;
-  --tint:#faf5eb;--night:#212127;--light:#f1d19b;
+  --glow:#675542;--mist:#d5c3a6;--tint:#fbf1dd;--night:#212127;--light:#f1d19b;
   --seal:url(/assets/dawn-sun.svg);--landscape:url(/assets/dawn-gate.webp);
 }
 main:has(.invasion){
   --accent:#a13821;--ink:#38221f;--muted:#694c45;--line:#ebd5c9;
-  --tint:#fff4ed;--night:#301519;--light:#ffaf78;
+  --glow:#8d2f21;--mist:#f2b39c;--tint:#ffede1;--night:#301519;--light:#ffaf78;
   --seal:url(/assets/era-crest.webp);--landscape:url(/assets/era-eclipse.webp);
 }
 .hero{--ink:#fff2ce;--accent:var(--light);color:white}
@@ -452,13 +454,22 @@ main:has(.invasion){
 .hero .platform{margin-top:18px}
 .hero .platform:before{border-radius:0;background:var(--light)}
 .invasion .primary{background:#ffbc89}
-.features{position:relative;border-top:1px solid var(--light)}
+/* The banner blends into the feature strip, then opens onto a lighter gallery. */
+.features{
+  --line:#ffffff33;--ink:var(--light);--muted:#f6f1ef;
+  position:relative;border-top:1px solid var(--light);
+  background:radial-gradient(ellipse at 50% -65%,var(--glow),transparent 80%),var(--night);
+}
+.ashen .features{background:linear-gradient(110deg,#28272c,var(--glow),#28272c)}
+.invasion .features{background:linear-gradient(115deg,var(--night),var(--glow) 105%)}
+#screens .icon{background:var(--tint);border-color:var(--muted)}
+#screens .icon:hover:not(:disabled){background:white}
 .features:before,.features:after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);pointer-events:none}
 .features:before{width:min(450px,78vw);height:9px;background:linear-gradient(90deg,transparent,var(--light),transparent);clip-path:polygon(0 48%,41% 32%,43% 0,45% 32%,55% 32%,57% 0,59% 32%,100% 48%,59% 68%,57% 100%,55% 68%,45% 68%,43% 100%,41% 68%)}
 .features:after{width:58px;height:58px;border-radius:50%;background:var(--seal) center/70% no-repeat,var(--night);border:2px solid var(--light);box-shadow:0 0 0 4px var(--night),0 6px 20px #17122633}
 .invasion .features:after{background-size:cover}
 .perks img{width:clamp(60px,5.2vw,78px);padding:9px;border-radius:20px;background:radial-gradient(ellipse at top,#ffffff21,transparent),var(--night);box-shadow:0 5px 12px #19132317}
-.perks{border-bottom:1px solid var(--line)}
+.perks img{outline:1px solid var(--line)}
 .ashen .perks img{border-radius:50%}
 .ashen :is(.perks h2,.section-head h2){font-family:"Noto Serif CJK KR",Batang,serif}
 .invasion .perks img{padding:3px;border-radius:50%}
@@ -467,7 +478,7 @@ main:has(.invasion){
 #screens .icon:not(:disabled){color:var(--accent);border-color:currentColor}
 #game~.news{max-width:1184px}
 #game~.news .section-head h2,#screens-title{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.055em}
-#updates{isolation:isolate;position:relative;padding:clamp(24px,3.4vw,52px);border:1px solid var(--line);border-radius:24px;background:white;overflow:hidden}
+#updates{isolation:isolate;position:relative;padding:clamp(24px,3.4vw,52px);border:1px solid var(--line);border-radius:24px;background:linear-gradient(115deg,#fffffff5,#ffffffb8),var(--tint);overflow:hidden}
 #updates:before{content:"";position:absolute;inset:0 0 auto auto;width:60%;height:185px;background:var(--landscape) center 44%/cover;opacity:.25;mask-image:linear-gradient(90deg,transparent,#000),linear-gradient(0deg,transparent,#000);mask-composite:intersect;z-index:-1}
 #updates .section-head{margin-bottom:8px}
 #updates>.category{margin-bottom:26px}
