@@ -46,21 +46,14 @@ h1{font-size:clamp(56px,5.6vw,80px);line-height:1.2;letter-spacing:-.07em;margin
 .button svg{fill:currentColor;stroke:none}
 .store{height:23px;width:23px}
 .play{height:17px;width:17px}
-.primary{background:linear-gradient(#ffdc86,#f6b846);color:#261729;border:1px solid #ffdc8b;box-shadow:inset 0 2px #fff0b4,0 3px #ac6425,0 5px 26px #ffb9471c}
-.secondary{background:#21152ee6;border:1px solid #776383;box-shadow:0 3px #070511}
 .button:hover{transform:translateY(-3px);filter:brightness(1.1)}
 .secondary:hover{border-color:#ead9ff}
 .button:active{transform:translateY(1px)}
-.features{background:linear-gradient(180deg,#1c112c 0%,#140e21 100%);border-block:1px solid #49303d;border-bottom-color:#332338;position:relative}
-.jewel{position:absolute;top:-1px;height:1px;width:100%;background:linear-gradient(90deg,transparent,#996237 30%,#f5c271 50%,#996237 70%,transparent);display:flex;justify-content:center;align-items:center;gap:10px}
-.jewel i{display:block;background:#ffcf7a;width:11px;height:11px;transform:rotate(45deg);box-shadow:0 0 0 4px #1b0f29,0 0 0 5px #c48c54,0 0 18px #f4494944}
-.jewel:before,.jewel:after{content:"";background:#d59d60;width:6px;height:6px;transform:rotate(45deg);margin-inline:6px}
-.perks{display:grid;grid-template-columns:repeat(3,1fr);padding:48px 0}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);padding:54px 0 38px}
 .perks article{gap:clamp(15px,1.65vw,28px);justify-content:center}
-.perks article+article{border-left:1px solid #473254}
-.perks img{width:clamp(63px,5.7vw,90px);height:auto;filter:drop-shadow(0 4px 0 #090510) drop-shadow(0 0 12px #a061ff29)}
-.perks h2{font-size:22px;color:#ffdc94;margin-bottom:9px;letter-spacing:-.05em}
-.perks p{color:#dad4e2;font-size:15px;line-height:1.75}
+.perks article+article{border-left:1px solid var(--line)}
+.perks h2{font-size:22px;color:var(--ink);margin-bottom:9px;letter-spacing:-.05em}
+.perks p{color:var(--muted);font-size:15px;line-height:1.75}
 .section{padding-block:84px}
 .section h2{font-size:36px;letter-spacing:-.055em}
 .section-head{justify-content:space-between;margin-bottom:30px}
@@ -314,7 +307,7 @@ main{flex:1}
 .excerpt{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
 .news .community-post .text-link{margin-top:15px}
 
-.preview .platform{margin-top:18px}
+.hero .platform{margin-top:18px}
 .preview h1{font-size:clamp(42px,5vw,74px)}
 .preview .eyebrow{max-width:100%}
 @media(min-width:1000px){
@@ -328,8 +321,8 @@ main{flex:1}
   .catalog{grid-template-columns:1fr}
 }
 @media(max-width:700px){
-  .preview .platform,.preview .actions{justify-content:center}
-  .preview .platform{font-size:12px}
+  .hero .platform,.hero .actions{justify-content:center}
+  .hero .platform{font-size:12px}
   .preview .eyebrow{letter-spacing:.15em}
   .preview h1{font-size:min(11vw,52px)}
 }
@@ -345,20 +338,13 @@ main{flex:1}
 .title-scene .art img{height:100%;object-fit:cover;object-position:46% 42%;mask-image:none}
 .title-scene .hero:before{background:linear-gradient(90deg,var(--shade) 10%,transparent 48%),linear-gradient(0deg,#100911a6,transparent 18%)}
 .title-scene .intro{text-shadow:0 2px 6px #0a0307}
-.title-scene .secondary{background:var(--shade);border-color:var(--edge)}
 .invasion h1{margin:0 0 22px -2%;width:clamp(320px,34vw,480px)}
 .invasion h1 img{display:block;width:100%;height:auto}
 .invasion .intro{padding:36px 0 62px}
-.invasion .features{background:linear-gradient(#28131a,#140e1c)}
-.invasion .jewel i{width:clamp(52px,5vw,74px);height:clamp(52px,5vw,74px);background:#090508;border:1px solid #ad7343;border-radius:50%;transform:none;box-shadow:0 0 0 3px #1d1016,0 0 0 4px #674024}
-.invasion .jewel i:before{content:"";display:block;width:100%;height:100%;background:url(/assets/era-crest.webp) center/contain;border-radius:50%}
-.invasion .perks img{filter:drop-shadow(0 4px 6px #100509)}
 .ashen{--shade:#111116;--edge:#88735a}
 .ashen h1{font:700 clamp(44px,5vw,74px)/1.2 "Noto Serif CJK KR","Batang",serif;color:#e8cf9f;letter-spacing:.015em;text-shadow:0 3px 12px #08080d}
 .ashen .eyebrow{font:500 13px/1.5 system-ui,sans-serif;color:#cebea5;letter-spacing:.24em}
-.ashen .features{background:linear-gradient(#252228,#15141c)}
 .ashen .art img{object-position:50% 50%}
-.ashen .primary{background:linear-gradient(#f2dbb2,#d5b67f);box-shadow:0 3px #74522b;border-color:#ead1a5}
 @media(min-width:701px) and (max-width:1000px){
   .title-scene .art{width:72%;mask-image:linear-gradient(90deg,transparent,#000 36%)}
   .title-scene .intro{padding-block:38px 54px}
@@ -374,8 +360,6 @@ main{flex:1}
   .invasion h1{width:min(88vw,380px);margin:0 auto 16px}
   .ashen h1{font-size:min(11vw,52px);margin:14px 0 20px}
   .ashen .eyebrow{letter-spacing:.14em;font-size:11px}
-  .invasion .jewel i{width:56px;height:56px}
-  .invasion .perks{padding-top:22px}
 }
 
 /* Dice of Abyss uses wide captures. Keep the full playfield in view at every size. */
@@ -397,8 +381,6 @@ main{flex:1}
 }
 
 /* Keep each game's title art and typography within its own scene. */
-.hero,.features{--ink:#fff2ce;--accent:#ffcf70;--line:#ffffff26;color:white}
-.ashen .hero{--accent:#dfc695}
 :where(.hero) h1,.brand{font-family:var(--pixel)}
 .game-card .primary,#studio .button{background:var(--accent);color:white;border:0;box-shadow:none;border-radius:30px}
 .game-card .secondary{background:white;border:1px solid var(--line);box-shadow:none;border-radius:30px}
@@ -442,4 +424,70 @@ main{flex:1}
 @media(max-width:640px){
   .shelf{grid-template-columns:1fr;gap:26px}
   .shelf strong{margin-top:9px;font-size:19px}
+}
+
+/* Detail pages carry the title's palette through the gallery and release notes. */
+main:has(:where(#game)){
+  --accent:#67419a;--ink:#261c39;--muted:#594f69;--line:#ded6ec;
+  --tint:#f8f6fd;--night:#231339;--light:#ffda80;
+  --seal:url(/assets/roll.svg);--landscape:url(/assets/abyss.webp);
+  background:linear-gradient(var(--tint),var(--bg) 78%);
+}
+main:has(.ashen){
+  --accent:#805326;--ink:#322b25;--muted:#60584d;--line:#e1d6c4;
+  --tint:#faf5eb;--night:#212127;--light:#f1d19b;
+  --seal:url(/assets/dawn-sun.svg);--landscape:url(/assets/dawn-gate.webp);
+}
+main:has(.invasion){
+  --accent:#a13821;--ink:#38221f;--muted:#694c45;--line:#ebd5c9;
+  --tint:#fff4ed;--night:#301519;--light:#ffaf78;
+  --seal:url(/assets/era-crest.webp);--landscape:url(/assets/era-eclipse.webp);
+}
+.hero{--ink:#fff2ce;--accent:var(--light);color:white}
+.hero .pitch{color:#f3edf4}
+.hero .button{height:52px;border-radius:30px;text-shadow:none}
+.hero .primary{background:var(--light);color:#241629}
+.hero .secondary{background:#17121d77;border:1px solid #ffffff78}
+.hero .secondary:hover{background:#ffffff24;border-color:white}
+.hero .platform{margin-top:18px}
+.hero .platform:before{border-radius:0;background:var(--light)}
+.invasion .primary{background:#ffbc89}
+.features{position:relative;border-top:1px solid var(--light)}
+.features:before,.features:after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);pointer-events:none}
+.features:before{width:min(450px,78vw);height:9px;background:linear-gradient(90deg,transparent,var(--light),transparent);clip-path:polygon(0 48%,41% 32%,43% 0,45% 32%,55% 32%,57% 0,59% 32%,100% 48%,59% 68%,57% 100%,55% 68%,45% 68%,43% 100%,41% 68%)}
+.features:after{width:58px;height:58px;border-radius:50%;background:var(--seal) center/70% no-repeat,var(--night);border:2px solid var(--light);box-shadow:0 0 0 4px var(--night),0 6px 20px #17122633}
+.invasion .features:after{background-size:cover}
+.perks img{width:clamp(60px,5.2vw,78px);padding:9px;border-radius:20px;background:radial-gradient(ellipse at top,#ffffff21,transparent),var(--night);box-shadow:0 5px 12px #19132317}
+.perks{border-bottom:1px solid var(--line)}
+.ashen .perks img{border-radius:50%}
+.ashen :is(.perks h2,.section-head h2){font-family:"Noto Serif CJK KR",Batang,serif}
+.invasion .perks img{padding:3px;border-radius:50%}
+#screens{padding-block:clamp(38px,4vw,64px)}
+#screens .rail a{background:var(--night);border:0;border-radius:16px}
+#screens .icon:not(:disabled){color:var(--accent);border-color:currentColor}
+#game~.news{max-width:1184px}
+#game~.news .section-head h2,#screens-title{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.055em}
+#updates{isolation:isolate;position:relative;padding:clamp(24px,3.4vw,52px);border:1px solid var(--line);border-radius:24px;background:white;overflow:hidden}
+#updates:before{content:"";position:absolute;inset:0 0 auto auto;width:60%;height:185px;background:var(--landscape) center 44%/cover;opacity:.25;mask-image:linear-gradient(90deg,transparent,#000),linear-gradient(0deg,transparent,#000);mask-composite:intersect;z-index:-1}
+#updates .section-head{margin-bottom:8px}
+#updates>.category{margin-bottom:26px}
+#updates .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:28px}
+#updates article{padding:23px 0 0}
+#updates article h2,#youtube-news article h2{font-size:clamp(19px,1.6vw,23px);letter-spacing:-.04em}
+#youtube-news{padding-block:clamp(42px,5vw,74px)}
+#youtube-news>.text-link{display:inline-flex;margin:20px 24px 0 0}
+#youtube-news .section-head{margin-bottom:20px}
+@media(max-width:700px){
+  .hero .button{height:46px}
+  .hero .intro{padding-bottom:55px}
+  .features:after{width:44px;height:44px}
+  .perks{padding-top:23px}
+  .perks article{padding:19px 2%;gap:5%}
+  .perks img{width:18%;padding:6px}
+  .perks p{font-size:13px}
+  #screens .switches{gap:4px}
+  #screens .switches span{font-size:12px}
+  #updates{padding:22px 18px}
+  #updates:before{width:48%;opacity:.15}
+  #youtube-news>.text-link{margin:14px 12px 0 0}
 }
