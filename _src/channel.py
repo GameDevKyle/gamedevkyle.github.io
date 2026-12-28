@@ -42,16 +42,16 @@ def listings(feed, catalog, game=None):
             image = related[0]['cover'] if related else '/assets/studio.webp'
             action = ''
             if key == BETA:
-                anchor, image = 'beta', '/assets/testers.jpg'
+                anchor, image = 'beta', '/assets/screens/dice-of-abyss/party.webp'
                 title = '심연의 주사위 비공개 테스트'
                 summary = 'Android 테스터 20명 내외를 충원 시까지 모집합니다. 참여는 무료이며, 최소 14일 동안 Google 그룹 가입과 테스트 참여를 유지해 주세요.'
                 action = '<a class="text-link" href="/games/dice-of-abyss/#join">참여 방법 보기 →</a>'
                 if game:
                     action = action.replace("<a ", '<a data-open="join" ')
             elif key == TRAILER:
-                anchor, image = 'trailer', '/assets/poster.jpg?v=c4'
+                anchor, image = 'trailer', '/assets/poster.jpg?v=wide1'
                 title = '주사위 한 번에 운명이 바뀐다'
-                summary = '네 영웅이 심연으로 내려가는 30초 공식 트레일러에서 주사위 전투와 원정 장면을 만나보세요.'
+                summary = '초기 버전의 전투를 담은 유튜브 쇼츠입니다. 다음 버전의 가로 화면은 게임 소개에서 트레일러로 만나보세요.'
             elif kind != 'posts':
                 image = f'https://i.ytimg.com/vi/{key}/hqdefault.jpg'
             if not game and not action:

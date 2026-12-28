@@ -102,10 +102,10 @@ ol li a:before{content:"0"counter(step);color:var(--gold);font-family:var(--pixe
 ol li a:hover{border-color:var(--gold)}
 li svg{margin-left:auto}
 dialog[id^="trailer-"],#viewer{padding:0;border:0;background:transparent;border-radius:0}
-dialog[id^="trailer-"]{width:min(92vw,42dvh);padding-top:52px}
+dialog[id^="trailer-"]{width:min(94vw,1280px,calc((94dvh - 98px)*16/9));padding-top:50px}
 dialog[id^="trailer-"] .close,#viewer .close{top:2px;right:0;background:#21162d}
-dialog[id^="trailer-"] video{display:block;width:100%;aspect-ratio:9/16;max-height:75dvh;object-fit:contain;background:black;border-radius:9px}
-dialog[id^="trailer-"] a{margin:12px auto 0;font-size:15px}
+dialog[id^="trailer-"] video{display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:contain;background:black;border-radius:9px}
+dialog .film-note{margin:9px 0 0;text-align:center;font-size:14px;color:var(--paper)}
 #viewer{padding-top:48px;width:max-content}
 #viewer img{width:auto;height:min(73dvh,145vw);display:block;margin:auto;border-radius:8px}
 #viewer .switches{justify-content:space-between;margin-top:12px}
@@ -214,8 +214,8 @@ body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transpar
   #catalog-title{margin-bottom:17px}
 }
 @media(max-height:535px){
-  dialog[id^="trailer-"]{width:min(90vw,280px);padding-top:45px}
-  dialog[id^="trailer-"] video{height:calc(94dvh - 88px)}
+  dialog[id^="trailer-"]{width:min(94vw,calc((94dvh - 80px)*16/9));padding-top:40px}
+  dialog[id^="trailer-"] .close{width:36px;height:36px}
 }
 
 /* Game-specific support documents */
@@ -287,7 +287,7 @@ body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transpar
 .board{grid-column:1;grid-row:1}
 .board article{display:grid;grid-template-columns:30% 1fr;gap:5%;align-items:center;padding:32px 0;border-block-start:1px solid var(--line)}
 .board img{width:100%;border:1px solid #4f385b;border-radius:12px;aspect-ratio:1;object-fit:cover}
-.board #trailer img{object-position:50% 36%}
+.board #trailer img,.board #beta img,.board img[src="/assets/abyss.webp"]{aspect-ratio:16/9;object-fit:contain;background:#100916}
 .board h2{margin-top:6px}
 @media(max-width:880px){
   .news-layout{display:flex;flex-direction:column;gap:32px}
@@ -389,4 +389,22 @@ body:has(#studio){background:radial-gradient(ellipse at 26% 38%,#29193c,transpar
   .ashen .eyebrow{letter-spacing:.14em;font-size:11px}
   .invasion .jewel i{width:56px;height:56px}
   .invasion .perks{padding-top:22px}
+}
+
+/* Dice of Abyss uses wide captures. Keep the full playfield in view at every size. */
+.abyss-gallery .section-head{margin-bottom:12px}
+.abyss-gallery .gallery-note{margin-bottom:22px;font-size:15px;color:#c4b9d2}
+.abyss-gallery .rail{grid-auto-columns:calc((100% - var(--gap))/2)}
+.abyss-gallery .rail img{aspect-ratio:844/390;height:auto;transform:none}
+#viewer.abyss-viewer{width:min(94vw,calc((94dvh - 116px)*844/390),1688px)}
+#viewer.abyss-viewer img{width:100%;height:auto;aspect-ratio:844/390}
+#viewer.abyss-viewer span{text-align:center;line-height:1.4}
+@media(max-width:880px){
+  .abyss-gallery .rail{grid-auto-columns:100%}
+  .abyss-gallery .gallery-note{font-size:14px}
+}
+@media(max-height:460px){
+  #viewer.abyss-viewer{width:min(94vw,calc((94dvh - 94px)*844/390));padding-top:40px}
+  #viewer.abyss-viewer .icon{width:36px;height:36px}
+  #viewer.abyss-viewer .switches{margin-top:6px}
 }
