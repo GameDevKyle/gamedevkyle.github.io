@@ -27,6 +27,8 @@ def entries(data, tab):
     meta = data['metadata']['channelMetadataRenderer']
     if meta['vanityChannelUrl'].rstrip('/').lower().split('/')[-1] != '@hobinarystudio':
         raise ValueError('Different channel')
+    if re.fullmatch(r"UC[\w-]{22}", meta.get("externalId", ""), re.ASCII):
+        print("Public YouTube channel:", meta["externalId"])
     tabs = data['contents']['twoColumnBrowseResultsRenderer']['tabs']
     available = {row.get('tabRenderer', {}).get('endpoint', {}).get('commandMetadata', {})
                  .get('webCommandMetadata', {}).get('url', '').split('?')[0].split('/')[-1]
