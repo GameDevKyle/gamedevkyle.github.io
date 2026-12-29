@@ -31,7 +31,7 @@ def render(path, title, description, body, dialogs="", image="/assets/studio-mor
 
 
 def games(catalog, feed):
-    cards, trailers = [], []
+    categories, trailers = {}, []
     if len({game["slug"] for game in catalog}) != len(catalog):
         raise ValueError("Game slugs must be unique")
     for game in catalog:
@@ -58,7 +58,7 @@ def games(catalog, feed):
       </div>
     </section>"""
         body += game_section(feed, catalog, game)
-        cards.append(Template(source("card.html")).substitute(
+        categories.setdefault(game.get("category", game["genre"]), []).append(Template(source("card.html")).substitute(
             video=("\n                " + video if video else ""), **{k: escape(v) for k, v in game.items() if isinstance(v, str)}))
         render(f"/games/{slug}/", game["name"] + (": " if game["name"].isascii() else " · ") + game["english"] + " | Hobinary Studio",
                game["pitch"] + " " + game["status"], body, dialogs, game["share"], "games", game)
@@ -68,8 +68,18 @@ def games(catalog, feed):
     render("/policies/", "게임별 약관·개인정보 안내 | Hobinary Studio",
            "Hobinary Studio 게임별 이용약관, 개인정보 처리방침과 계정 삭제 안내입니다.",
            Template(source("policies.html")).substitute(rows=rows))
+    links, sections = [], []
+    for i, (category, cards) in enumerate(categories.items(), 1):
+        label = escape(category)
+        links.append(f'<a href="#genre-{i}">{label}</a>')
+        sections.append(f'''        <section id="genre-{i}" class="genre-section" aria-labelledby="genre-title-{i}">
+          <h2 id="genre-title-{i}">{label}</h2>
+          <div class="catalog">
+{chr(10).join(cards)}
+          </div>
+        </section>''')
     render("/games/", "Hobinary Studio | 게임", ", ".join(game["name"] for game in catalog) + " 등 Hobinary Studio의 게임을 소개합니다.",
-           Template(source("home.html")).substitute(cards="\n".join(cards)), "\n".join(trailers), tab="games")
+           Template(source("home.html")).substitute(links=" ".join(links), sections="\n".join(sections)), "\n".join(trailers), tab="games")
 
 
 def policy(game, key):

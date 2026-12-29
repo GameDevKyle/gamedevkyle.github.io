@@ -163,7 +163,7 @@ main{flex:1}
 #catalog-title,#studio-title,.policy h1,.documents h1,.news h1{font-size:clamp(27px,3.1vw,43px);margin:0;letter-spacing:-.055em;line-height:1.4;text-shadow:none}
 #catalog-title{margin-bottom:26px;display:flex;align-items:center;gap:24px;font-size:clamp(26px,2.45vw,35px)}
 #catalog-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
-.catalog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:28px}
+.catalog{display:grid;gap:20px}
 .game-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column}
 .cover{display:block;position:relative;overflow:hidden}
 .cover img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1.92;transition:transform .45s}
@@ -172,8 +172,8 @@ main{flex:1}
 .card-copy{padding:32px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .platform{color:var(--accent);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
 .platform:before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg);border-radius:50%}
-.card-copy h2{margin:13px 0 4px}
-.card-copy h2 a:hover{color:var(--accent)}
+.card-copy h3{margin:13px 0 4px;font-size:clamp(23px,2.1vw,30px);line-height:1.35;letter-spacing:-.05em}
+.card-copy h3 a:hover{color:var(--accent)}
 .genre{color:var(--muted);letter-spacing:.13em;font:bold 14px/1.6 Georgia,serif;text-transform:uppercase}
 .summary{margin:16px 0 24px;color:var(--muted);line-height:1.8}
 .game-card .actions{margin-top:auto;flex-wrap:wrap}
@@ -311,7 +311,7 @@ main{flex:1}
 .preview h1{font-size:clamp(42px,5vw,74px)}
 .preview .eyebrow{max-width:100%}
 @media(min-width:1000px){
-  .catalog{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
   .game-card:only-child{grid-column:1/-1}
   .card-copy{padding:24px}
   .game-card .actions{width:100%;gap:10px}
@@ -364,7 +364,7 @@ main{flex:1}
 
 /* Dice of Abyss uses wide captures. Keep the full playfield in view at every size. */
 .abyss-gallery .section-head{margin-bottom:12px}
-.abyss-gallery .gallery-note{margin-bottom:22px;font-size:15px;color:var(--muted)}
+.gallery-note{margin-bottom:22px;font-size:15px;color:var(--muted)}
 .abyss-gallery .rail{grid-auto-columns:calc((100% - var(--gap))/2)}
 .abyss-gallery .rail img{aspect-ratio:844/390;height:auto;transform:none}
 #viewer.abyss-viewer{width:min(94vw,calc((94dvh - 116px)*844/390),1688px)}
@@ -372,7 +372,7 @@ main{flex:1}
 #viewer.abyss-viewer span{text-align:center;line-height:1.4}
 @media(max-width:880px){
   .abyss-gallery .rail{grid-auto-columns:100%}
-  .abyss-gallery .gallery-note{font-size:14px}
+  .gallery-note{font-size:14px}
 }
 @media(max-height:460px){
   #viewer.abyss-viewer{width:min(94vw,calc((94dvh - 94px)*844/390));padding-top:40px}
@@ -405,7 +405,15 @@ main{flex:1}
 #studio button svg{width:16px}
 .featured{padding-top:clamp(36px,4vw,66px)}
 .featured .text-link{margin:0}
-.shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.shelf{display:grid;grid-auto-flow:column;--gap:20px;gap:var(--gap);grid-auto-columns:calc((100% - 3 * var(--gap))/4);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:5px}
+.shelf a{scroll-snap-align:start;min-width:0}
+.shelf a:focus-visible{outline-offset:-3px}
+.shelf-controls:not([hidden]){display:flex;gap:8px;align-items:center}
+.shelf-controls .icon{width:36px;height:36px}
+.playback svg{stroke-width:3;width:17px}
+.featured .section-head{justify-content:flex-start;gap:20px}
+.featured .section-head .text-link{margin-left:auto}
+@media(max-width:1100px){.shelf{grid-auto-columns:calc((100% - 2 * var(--gap))/3)}}
 .shelf .cover{border-radius:16px}
 .shelf strong{display:flex;align-items:center;justify-content:space-between;margin-top:13px;font-size:21px;letter-spacing:-.045em}
 @media(max-width:800px){
@@ -418,11 +426,16 @@ main{flex:1}
   #studio .actions{margin-top:22px;gap:18px;font-size:14px}
   #studio .button{height:46px;padding-inline:16px;gap:9px;font-size:14px}
   #studio button{font-size:14px}
-  .shelf{gap:15px}
+  .shelf{--gap:16px;grid-auto-columns:calc((100% - var(--gap))/2)}
   .shelf strong{font-size:17px}
 }
 @media(max-width:640px){
-  .shelf{grid-template-columns:1fr;gap:26px}
+  .shelf{grid-auto-columns:80%;--gap:14px}
+  .featured .section-head{gap:10px;flex-wrap:wrap}
+  .featured .section-head h2{font-size:22px}
+  .featured .section-head .text-link{font-size:13px;gap:2px}
+  .shelf-controls:not([hidden]){gap:4px}
+  .shelf-controls .icon{width:32px;height:32px}
   .shelf strong{margin-top:9px;font-size:19px}
 }
 
@@ -541,9 +554,16 @@ main:has(.bakery){
   .woodland .pitch,.woodland .platform{max-width:100%;text-wrap:balance}
   .woodland .perks{padding-block:0}
 }
-@media(min-width:1000px){
-  .catalog:has(>:nth-child(5):last-child),.shelf:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
-  :is(.catalog,.shelf):has(>:nth-child(5):last-child)>*{grid-column:span 2}
-  :is(.catalog,.shelf):has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
-}
 #screens .switches:has(.prev:disabled):has(.next:disabled){display:none}
+.genre-links{display:flex;flex-wrap:wrap;gap:10px}
+.genre-links a{background:white;border:1px solid var(--line);padding:9px 17px;font-size:15px;border-radius:22px;font-weight:600;color:var(--accent)}
+.genre-links a:hover{background:var(--accent);color:white}
+.genre-section{padding-top:42px}
+.genre-section h2{font-size:clamp(22px,2vw,28px);margin-bottom:20px}
+.invasion+#screens .rail img{aspect-ratio:702/1519}
+#viewer.era-viewer img{max-width:90vw;height:auto;max-height:73dvh}
+@media(max-width:640px){
+  .genre-links{gap:6px}
+  .genre-links a{font-size:13px;padding:8px 10px}
+  .genre-section{padding-top:30px}
+}

@@ -44,7 +44,7 @@ def listings(feed, catalog, game=None):
             if key == BETA:
                 anchor, image = 'beta', '/assets/screens/dice-of-abyss/party.webp'
                 title = '심연의 주사위 비공개 테스트'
-                summary = 'Android 테스터 20명 내외를 충원 시까지 모집합니다. 참여는 무료이며, 최소 14일 동안 Google 그룹 가입과 테스트 참여를 유지해 주세요.'
+                summary = 'Android 비공개 테스트 참여 방법과 Google 그룹 가입 절차를 안내한 게시물입니다. 모집 상황은 원문에서 확인해 주세요.'
                 action = '<a class="text-link" href="/games/dice-of-abyss/#join">참여 방법 보기 →</a>'
                 if game:
                     action = action.replace("<a ", '<a data-open="join" ')

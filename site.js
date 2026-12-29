@@ -104,3 +104,47 @@ for (let i = 0; embers && i < 82; i++) {
 
 // Keep participation links from the news board and older bookmarks useful.
 if (location.hash === '#join') document.querySelector('dialog#join')?.showModal();
+
+const shelf = $('.shelf');
+if (shelf && shelf.children.length > 1) {
+  const controls = $('.shelf-controls');
+  const play = $('.playback');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let playing = !motion.matches;
+  let direction = 1;
+  let timer;
+  function schedule() {
+    clearTimeout(timer);
+    if (playing && !controls.hidden && !document.hidden && !shelf.matches(':focus-within, :hover')) {
+      timer = setTimeout(() => slide(direction, true), 4600);
+    }
+  }
+  function slide(step, automatic = false) {
+    const end = shelf.scrollWidth - shelf.clientWidth;
+    const width = shelf.children[1].offsetLeft - shelf.children[0].offsetLeft;
+    const atEdge = step > 0 ? shelf.scrollLeft >= end - 2 : shelf.scrollLeft <= 2;
+    direction = automatic && atEdge ? -step : step;
+    const left = !automatic && atEdge ? (step > 0 ? 0 : end) : shelf.scrollLeft + direction * width;
+    shelf.scrollTo({left, behavior:motion.matches ? 'instant' : 'smooth'});
+    schedule();
+  }
+  function setPlaying(value) {
+    playing = value;
+    play.setAttribute('aria-label', playing ? '자동 넘김 일시 정지' : '자동 넘김 시작');
+    play.querySelector('path').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'M7 4l12 8-12 8z');
+    schedule();
+  }
+  controls.querySelector('.prev').onclick = () => slide(-1);
+  controls.querySelector('.next').onclick = () => slide(1);
+  play.onclick = () => setPlaying(!playing);
+  motion.onchange = () => setPlaying(!motion.matches);
+  shelf.onpointerenter = shelf.onfocusin = () => clearTimeout(timer);
+  shelf.onpointerleave = shelf.onscroll = schedule;
+  shelf.onfocusout = () => requestAnimationFrame(schedule);
+  document.addEventListener('visibilitychange', schedule);
+  new ResizeObserver(() => {
+    controls.hidden = shelf.scrollWidth <= shelf.clientWidth + 1;
+    schedule();
+  }).observe(shelf);
+  setPlaying(playing);
+}

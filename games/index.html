@@ -14,9 +14,9 @@
   <link rel="canonical" href="https://gamedevkyle.github.io/games/">
   <link rel="icon" href="/assets/hobinary.webp">
   <link rel="preload" href="/assets/Galmuri11-700.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/style.css?v=11">
+  <link rel="stylesheet" href="/style.css?v=12">
   <noscript><style>dialog#join,dialog#support{display:block;position:relative;margin:24px auto} .close,.switches,button{display:none!important}@media(max-width:880px){nav{display:flex;justify-content:center;gap:28px;padding:0}header{margin-bottom:48px}nav a[aria-current]:after{display:none}}</style></noscript>
-  <script defer src="/site.js?v=5"></script>
+  <script defer src="/site.js?v=6"></script>
 </head>
 <body id="top">
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -42,12 +42,15 @@
     <section id="games" aria-labelledby="catalog-title">
       <div class="wrap section">
         <h1 id="catalog-title">게임 목록</h1>
-        <div class="catalog">
+        <div class="genre-links" role="navigation" aria-label="장르 바로가기"><a href="#genre-1">던전 탐험 RPG</a> <a href="#genre-2">텍스트 RPG</a> <a href="#genre-3">퍼즐</a></div>
+        <section id="genre-1" class="genre-section" aria-labelledby="genre-title-1">
+          <h2 id="genre-title-1">던전 탐험 RPG</h2>
+          <div class="catalog">
           <article class="game-card">
             <a class="cover" href="/games/dice-of-abyss/" aria-label="심연의 주사위 소개"><img src="/assets/abyss.webp" alt=""></a>
             <div class="card-copy">
-              <p class="platform">Android 비공개 테스트</p>
-              <h2><a href="/games/dice-of-abyss/">심연의 주사위</a></h2>
+              <p class="platform">Android 내부 테스트</p>
+              <h3><a href="/games/dice-of-abyss/">심연의 주사위</a></h3>
               <p class="genre" lang="en">Dice of Abyss</p>
               <p class="summary">턴제 로그라이크 RPG<br>전사의 방패를 남기고 마법사의 주사위를 다시 굴릴까요? 네 영웅과 함께 심연 20층에 도전하세요.</p>
               <div class="actions">
@@ -57,10 +60,27 @@
             </div>
           </article>
           <article class="game-card">
+            <a class="cover" href="/games/sprout-forest-expedition/" aria-label="작은 발자국 소개"><img src="/assets/sprout.webp" alt=""></a>
+            <div class="card-copy">
+              <p class="platform">개발 중 · 모바일 전용 출시 예정</p>
+              <h3><a href="/games/sprout-forest-expedition/">작은 발자국</a></h3>
+              <p class="genre" lang="en">Sprout Forest Expedition</p>
+              <p class="summary">실시간 자동 던전 탐험 RPG<br>불꼬리와 잎콩, 물방울새를 따라 새싹 숲으로 들어가세요. 세 친구가 걷는 만큼 지도가 열립니다.</p>
+              <div class="actions">
+                <a class="button primary" href="/games/sprout-forest-expedition/">게임 자세히 보기</a>
+              </div>
+            </div>
+          </article>
+          </div>
+        </section>
+        <section id="genre-2" class="genre-section" aria-labelledby="genre-title-2">
+          <h2 id="genre-title-2">텍스트 RPG</h2>
+          <div class="catalog">
+          <article class="game-card">
             <a class="cover" href="/games/the-forsaken-dawn/" aria-label="버림받은 여명 소개"><img src="/assets/dawn-gate.webp" alt=""></a>
             <div class="card-copy">
               <p class="platform">프로토타입 개발 중</p>
-              <h2><a href="/games/the-forsaken-dawn/">버림받은 여명</a></h2>
+              <h3><a href="/games/the-forsaken-dawn/">버림받은 여명</a></h3>
               <p class="genre" lang="en">The Forsaken Dawn</p>
               <p class="summary">1인용 모바일 텍스트 RPG<br>태양이 사라진 지 73일. 주사위를 굴려 잿빛 관문 너머 마지막 불빛을 찾아가세요.</p>
               <div class="actions">
@@ -72,7 +92,7 @@
             <a class="cover" href="/games/era-of-chaos/" aria-label="Era of Chaos 소개"><img src="/assets/era-eclipse.webp" alt=""></a>
             <div class="card-copy">
               <p class="platform">베타 테스트 중</p>
-              <h2><a href="/games/era-of-chaos/">Era of Chaos</a></h2>
+              <h3><a href="/games/era-of-chaos/">Era of Chaos</a></h3>
               <p class="genre" lang="en">The Invasion</p>
               <p class="summary">다크 판타지 방치형 텍스트 RPG<br>접속을 쉬는 동안에도 사냥은 계속됩니다. 장비를 다듬고 동료와 레이드에 도전하세요.</p>
               <div class="actions">
@@ -80,23 +100,16 @@
               </div>
             </div>
           </article>
-          <article class="game-card">
-            <a class="cover" href="/games/sprout-forest-expedition/" aria-label="작은 발자국 소개"><img src="/assets/sprout.webp" alt=""></a>
-            <div class="card-copy">
-              <p class="platform">개발 중 · 모바일 전용 출시 예정</p>
-              <h2><a href="/games/sprout-forest-expedition/">작은 발자국</a></h2>
-              <p class="genre" lang="en">Sprout Forest Expedition</p>
-              <p class="summary">실시간 자동 던전 탐험 RPG<br>불꼬리와 잎콩, 물방울새를 따라 새싹 숲으로 들어가세요. 세 친구가 걷는 만큼 지도가 열립니다.</p>
-              <div class="actions">
-                <a class="button primary" href="/games/sprout-forest-expedition/">게임 자세히 보기</a>
-              </div>
-            </div>
-          </article>
+          </div>
+        </section>
+        <section id="genre-3" class="genre-section" aria-labelledby="genre-title-3">
+          <h2 id="genre-title-3">퍼즐</h2>
+          <div class="catalog">
           <article class="game-card">
             <a class="cover" href="/games/forest-bakery-sudoku/" aria-label="숲속의 베이커리 스도쿠 소개"><img src="/assets/bakery.webp" alt=""></a>
             <div class="card-copy">
               <p class="platform">개발 중 · 모바일 전용 출시 예정</p>
-              <h2><a href="/games/forest-bakery-sudoku/">숲속의 베이커리 스도쿠</a></h2>
+              <h3><a href="/games/forest-bakery-sudoku/">숲속의 베이커리 스도쿠</a></h3>
               <p class="genre" lang="en">Forest Bakery Sudoku</p>
               <p class="summary">디저트 스도쿠 퍼즐<br>다람쥐 손님의 첫 주문이 도착했어요. 마카롱과 푸딩을 알맞은 자리에 놓아 디저트 트레이를 채워 보세요.</p>
               <div class="actions">
@@ -104,7 +117,8 @@
               </div>
             </div>
           </article>
-        </div>
+          </div>
+        </section>
       </div>
     </section>
   </main>
