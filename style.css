@@ -159,43 +159,16 @@ dialog .film-note{margin:9px 0 0;text-align:center;font-size:14px;color:white}
 body{min-height:100dvh;display:flex;flex-direction:column}
 header{flex-shrink:0}
 main{flex:1}
-#games .section{padding-top:clamp(38px,4vw,64px)}
+#games .section{padding-top:clamp(24px,3vw,42px)}
 #catalog-title,#studio-title,.policy h1,.documents h1,.news h1{font-size:clamp(27px,3.1vw,43px);margin:0;letter-spacing:-.055em;line-height:1.4;text-shadow:none}
 #catalog-title{margin-bottom:26px;display:flex;align-items:center;gap:24px;font-size:clamp(26px,2.45vw,35px)}
 #catalog-title:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,var(--line),transparent)}
-.catalog{display:grid;gap:20px}
-.game-card{overflow:hidden;border:1px solid var(--line);border-radius:16px;background:#fff;display:flex;flex-direction:column}
 .cover{display:block;position:relative;overflow:hidden}
 .cover img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:1.92;transition:transform .45s}
 .cover:hover img{transform:scale(1.045)}
 .cover:focus-visible{outline-offset:-4px}
-.card-copy{padding:32px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
 .platform{color:var(--accent);font-size:14px;font-weight:600;display:flex;align-items:center;gap:10px}
 .platform:before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg);border-radius:50%}
-.card-copy h3{margin:13px 0 4px;font-size:clamp(23px,2.1vw,30px);line-height:1.35;letter-spacing:-.05em}
-.card-copy h3 a:hover{color:var(--accent)}
-.genre{color:var(--muted);letter-spacing:.13em;font:bold 14px/1.6 Georgia,serif;text-transform:uppercase}
-.summary{margin:16px 0 24px;color:var(--muted);line-height:1.8}
-.game-card .actions{margin-top:auto;flex-wrap:wrap}
-.game-card .button{height:48px}
-@media(min-width:881px){
-  .game-card:only-child{display:grid;grid-template-columns:48% auto}
-  .game-card:only-child .cover img{position:absolute}
-  .game-card:only-child .card-copy{padding:clamp(34px,3.3vw,52px) 7%}
-}
-@media(max-width:880px){
-
-  .card-copy{padding:26px}
-  .summary{font-size:15px}
-}
-@media(max-width:480px){
-  .card-copy{padding:21px 5.5% 26px}
-  .platform,.genre{font-size:12px}
-  .game-card .actions{width:100%}
-  .game-card .button{flex:1;padding:0 5px;height:44px}
-  .summary{font-size:14px}
-  #catalog-title{margin-bottom:17px}
-}
 @media(max-height:535px){
   dialog[id^="trailer-"]{width:min(94vw,calc((94dvh - 80px)*16/9));padding-top:40px}
   dialog[id^="trailer-"] .close{width:36px;height:36px}
@@ -310,25 +283,11 @@ main{flex:1}
 .hero .platform{margin-top:18px}
 .preview h1{font-size:clamp(42px,5vw,74px)}
 .preview .eyebrow{max-width:100%}
-@media(min-width:1000px){
-  .catalog{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-  .game-card:only-child{grid-column:1/-1}
-  .card-copy{padding:24px}
-  .game-card .actions{width:100%;gap:10px}
-  .game-card .button{padding:0 6px;font-size:14px;flex:auto}
-}
-@media(max-width:999px){
-  .catalog{grid-template-columns:1fr}
-}
 @media(max-width:700px){
   .hero .platform,.hero .actions{justify-content:center}
   .hero .platform{font-size:12px}
   .preview .eyebrow{letter-spacing:.15em}
   .preview h1{font-size:min(11vw,52px)}
-}
-@media(min-width:1000px) and (max-width:1150px){
-  .card-copy{padding:18px}
-  .game-card .button{font-size:13px;gap:5px;padding:0 3px}
 }
 
 /* Game title artwork */
@@ -382,10 +341,6 @@ main{flex:1}
 
 /* Keep each game's title art and typography within its own scene. */
 :where(.hero) h1,.brand{font-family:var(--pixel)}
-.game-card .primary,#studio .button{background:var(--accent);color:white;border:0;box-shadow:none;border-radius:30px}
-.game-card .secondary{background:white;border:1px solid var(--line);box-shadow:none;border-radius:30px}
-.game-card .secondary:hover{border-color:var(--accent)}
-.game-card{box-shadow:0 8px 32px #0c3c3409}
 
 /* Studio */
 #studio{position:relative;isolation:isolate;background:#fff9ed}
@@ -398,7 +353,7 @@ main{flex:1}
 #studio-title span{color:#ed7526}
 #studio p{max-width:min(435px,42vw);font-size:clamp(16px,1.22vw,18px);line-height:1.8;color:#344c49;letter-spacing:-.035em;text-wrap:pretty}
 #studio .actions{gap:26px;margin-top:30px}
-#studio .button{height:52px;padding-inline:24px;gap:17px}
+#studio .button{background:var(--accent);color:white;border-radius:30px;height:52px;padding-inline:24px;gap:17px}
 #studio .button svg{stroke:currentColor;fill:none}
 #studio button{display:flex;align-items:center;gap:7px;font-size:15px}
 #studio button:hover,.shelf a:hover{color:var(--accent)}
@@ -558,12 +513,50 @@ main:has(.bakery){
 .genre-links{display:flex;flex-wrap:wrap;gap:10px}
 .genre-links a{background:white;border:1px solid var(--line);padding:9px 17px;font-size:15px;border-radius:22px;font-weight:600;color:var(--accent)}
 .genre-links a:hover{background:var(--accent);color:white}
-.genre-section{padding-top:42px}
-.genre-section h2{font-size:clamp(22px,2vw,28px);margin-bottom:20px}
+.genre-section{padding-top:32px}
+.genre-section h2{font-size:clamp(20px,1.7vw,24px);margin-bottom:14px}
 .invasion+#screens .rail img{aspect-ratio:702/1519}
 #viewer.era-viewer img{max-width:90vw;height:auto;max-height:73dvh}
 @media(max-width:640px){
   .genre-links{gap:6px}
   .genre-links a{font-size:13px;padding:8px 10px}
-  .genre-section{padding-top:30px}
+  .genre-section{padding-top:22px}
+}
+
+/* Compact catalogue rows. The title link covers the whole row except the trailer. */
+.catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-card{--thumb:clamp(142px,13vw,184px);position:relative;display:grid;align-items:center;grid-template-columns:var(--thumb) minmax(0,1fr);gap:18px;padding:12px 36px 12px 12px;border:1px solid var(--line);border-radius:16px;background:white;transition:border-color .2s}
+.game-card:hover{border-color:#8bb9af}
+.card-art{width:100%;height:100%;min-height:132px;object-fit:cover;border-radius:10px}
+.card-copy .platform{font-size:13px;gap:7px}
+.card-copy .platform:before{width:6px;height:6px;flex:none}
+.card-copy h3{margin:4px 0;font-size:21px;line-height:1.32;letter-spacing:-.05em}
+.card-copy a:after{content:"";position:absolute;inset:0;border-radius:16px}
+.card-copy a svg{position:absolute;right:12px;top:calc(50% - 9px);width:18px;height:18px;color:var(--accent)}
+.card-genre,.summary{color:var(--muted);font-size:14px;line-height:1.55}
+.summary{margin-top:8px}
+.card-video{position:absolute;left:calc(12px + var(--thumb)/2 - 22px);top:calc(50% - 22px);display:grid;place-items:center;width:44px;height:44px;border:1px solid #fffc;border-radius:50%;background:#102022aa;color:white}
+.card-video svg{fill:currentColor;stroke:none}
+.card-video:hover{background:var(--accent)}
+@media(max-width:1099px){
+  .game-card{--thumb:108px;gap:12px}
+  .card-art{min-height:96px}
+  .summary{display:none}
+  .card-copy h3{font-size:19px}
+  .card-copy .platform{font-size:12px}
+  .card-genre{font-size:13px}
+}
+@media(max-width:850px){
+  .catalog{grid-template-columns:1fr;gap:10px}
+  .game-card{--thumb:clamp(78px,25vw,140px);padding:10px 29px 10px 10px;gap:12px}
+  .card-art{height:clamp(80px,23vw,98px);min-height:0}
+  .card-copy h3{font-size:18px}
+  .card-copy a svg{right:8px}
+  .card-video{left:calc(10px + var(--thumb)/2 - 22px)}
+  #catalog-title{margin-bottom:14px}
+  .genre-section h2{margin-bottom:10px}
+}
+@media(max-width:370px){
+  .game-card{gap:9px}
+  .card-copy h3{font-size:16px}
 }

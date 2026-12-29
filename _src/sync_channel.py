@@ -50,6 +50,13 @@ def entries(data, tab):
             short = row['shortsLockupViewModel']
             item = next(v['reelWatchEndpoint']['videoId'] for v in walk(short) if 'reelWatchEndpoint' in v)
             title = text(short['overlayMetadata']['primaryText'])
+        elif tab == 'videos' and 'lockupViewModel' in row:
+            video = row['lockupViewModel']
+            if video.get('contentType') != 'LOCKUP_CONTENT_TYPE_VIDEO':
+                continue
+            item = video['contentId']
+            metadata = video['metadata']['lockupMetadataViewModel']
+            title = text(metadata['title'])
         elif 'videoRenderer' in row:
             video = row['videoRenderer']
             item, title = video['videoId'], text(video['title'])
@@ -58,6 +65,9 @@ def entries(data, tab):
         if re.fullmatch(r'[\w-]{10,80}', item, re.ASCII) and title.strip():
             result[item] = title.strip()[:2000]
     if not result:
+        formats = {key for row in walk(selected['content']) for key in row
+                   if re.fullmatch(r'[a-zA-Z]+(?:Renderer|ViewModel)', key)}
+        print('Unrecognized tab formats:', ', '.join(sorted(formats)[:18]))
         raise ValueError('No recognized public items')
     return result
 
@@ -79,6 +89,9 @@ def main():
             count += 1
             print(tab, len(cache[tab]))
         except Exception as exc:
+            if isinstance(exc, ValueError) and str(exc) in {
+                    'Different channel', 'Tab unavailable', 'No recognized public items'}:
+                print(tab, str(exc))
             print(f'::warning::{tab} unavailable ({type(exc).__name__}). Keeping cached items.')
     if not count:
         raise SystemExit('No channel tabs available')

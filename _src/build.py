@@ -40,9 +40,9 @@ def games(catalog, feed):
         body = source(slug + ".html")
         dialogs = source(slug + ".dialogs.html")
         if game.get("trailer"):
-            video = ('<a class="button secondary" href="' + escape(game["trailer"]) +
+            video = ('<a class="card-video" aria-label="트레일러 보기" title="트레일러 보기" href="' + escape(game["trailer"]) +
                      '" data-open="trailer-' + slug + '"><svg class="play" aria-hidden="true" '
-                     'viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg>트레일러 보기</a>')
+                     'viewBox="0 0 24 24"><path d="M5 3v18l16-9z"/></svg></a>')
             trailer = source(slug + ".trailer.html").replace("$trailer", escape(game["trailer"]))
             trailers.append(trailer)
             dialogs += "\n" + trailer

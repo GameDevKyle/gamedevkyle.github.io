@@ -1,12 +1,9 @@
           <article class="game-card">
-            <a class="cover" href="/games/$slug/" aria-label="$name 소개"><img src="$cover" alt=""></a>
+            <img class="card-art" src="$cover" alt="">
             <div class="card-copy">
               <p class="platform">$status</p>
-              <h3><a href="/games/$slug/">$name</a></h3>
-              <p class="genre" lang="en">$english</p>
-              <p class="summary">$genre<br>$pitch</p>
-              <div class="actions">
-                <a class="button primary" href="/games/$slug/">게임 자세히 보기</a>$video
-              </div>
-            </div>
+              <h3><a href="/games/$slug/">$name<svg aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+              <p class="card-genre">$genre</p>
+              <p class="summary">$pitch</p>
+            </div>$video
           </article>
