@@ -68,7 +68,7 @@ def games(catalog, feed):
     render("/policies/", "게임별 약관·개인정보 안내 | Hobinary Studio",
            "Hobinary Studio 게임별 이용약관, 개인정보 처리방침과 계정 삭제 안내입니다.",
            Template(source("policies.html")).substitute(rows=rows))
-    render("/games/", "Hobinary Studio | 게임", "심연의 주사위, 버림받은 여명, Era of Chaos: The Invasion을 만나보세요.",
+    render("/games/", "Hobinary Studio | 게임", ", ".join(game["name"] for game in catalog) + " 등 Hobinary Studio의 게임을 소개합니다.",
            Template(source("home.html")).substitute(cards="\n".join(cards)), "\n".join(trailers), tab="games")
 
 

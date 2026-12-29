@@ -502,3 +502,48 @@ main:has(.invasion){
   #updates:before{width:48%;opacity:.15}
   #youtube-news>.text-link{margin:14px 12px 0 0}
 }
+
+/* Forest games */
+main:has(.sprout){
+  --accent:#225d40;--ink:#143627;--muted:#345644;--line:#c2d9bc;
+  --glow:#498e51;--mist:#cde9b5;--tint:#f5fbe8;--night:#113e30;--light:#ffdf84;
+  --landscape:url(/assets/sprout.webp);
+}
+main:has(.bakery){
+  --accent:#8f3a23;--ink:#522b1c;--muted:#714536;--line:#ebcba5;
+  --glow:#ac5736;--mist:#ffd596;--tint:#fff7e7;--night:#622e20;--light:#ffe1a1;
+  --landscape:url(/assets/bakery.webp);
+}
+.woodland{--shade:var(--night)}
+.woodland .eyebrow{letter-spacing:.14em;font:700 13px system-ui}
+.woodland .eyebrow span{display:none}
+.woodland h1{font-size:clamp(36px,4.3vw,66px);text-shadow:0 4px 0 #0003;line-height:1.22}
+.woodland small{font:600 14px system-ui;letter-spacing:0;vertical-align:middle}
+.bakery h1{font-family:inherit;letter-spacing:-.06em}
+.woodland .pitch{max-width:34vw;text-wrap:balance;color:#fff9eb;line-height:1.7}
+.woodland .platform{max-width:36vw;line-height:1.6}
+.woodland .features:before,.woodland .features:after{display:none}
+.woodland .perks{padding-block:36px}
+.woodland .perks span{font:italic bold 30px Georgia,serif;color:var(--light)}
+.woodland+#screens .rail img{aspect-ratio:396/858}
+@media(min-width:701px){
+  .woodland .art{width:64%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+  .woodland .art img{object-position:51% center}
+  .woodland .hero:before{background:linear-gradient(90deg,var(--shade) 28%,transparent 57%)}
+  .woodland .hero .wrap{min-height:clamp(480px,39vw,620px)}
+  .woodland .intro{padding-block:46px}
+}
+@media(max-width:700px){
+  .woodland .art{height:min(62vw,390px)}
+  .woodland .intro{padding:min(58vw,360px) 0 33px}
+  .woodland .eyebrow{font-size:11px;letter-spacing:.12em}
+  .woodland h1{font-size:clamp(31px,9vw,46px)}
+  .woodland .pitch,.woodland .platform{max-width:100%;text-wrap:balance}
+  .woodland .perks{padding-block:0}
+}
+@media(min-width:1000px){
+  .catalog:has(>:nth-child(5):last-child),.shelf:has(>:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  :is(.catalog,.shelf):has(>:nth-child(5):last-child)>*{grid-column:span 2}
+  :is(.catalog,.shelf):has(>:nth-child(5):last-child)>:nth-child(n+4){grid-column:span 3}
+}
+#screens .switches:has(.prev:disabled):has(.next:disabled){display:none}
