@@ -48,7 +48,7 @@ def games(catalog, feed):
             dialogs += "\n" + trailer
             body = body.replace("$trailer", escape(game["trailer"]))
         body = body.replace("$genre", escape(game["genre"])).replace("$status", escape(game["status"]))
-        if game.get("updates"):
+        if game["status"] or game["release"]:
             body += f"""
     <section id="updates" class="wrap news" aria-labelledby="update-title">
       <div class="section-head"><h2 id="update-title">개발 현황과 출시 정보</h2></div>

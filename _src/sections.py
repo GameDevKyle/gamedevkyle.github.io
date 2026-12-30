@@ -36,29 +36,28 @@ def timeline(entries):
 
 
 def progress(game, overview=False):
-    """Show the latest highlight on the board and recent history on the game page."""
-    rows = []
-    for entry in game["updates"][:1 if overview else 4]:
-        label = game["status"] if overview else "주요 업데이트"
-        if entry["version"]:
-            label += " · " + entry["version"]
+    """Only publish explicitly selected highlights, never a patch history."""
+    for entry in game.get("updates", []):
+        if entry.get("major") is not True:
+            continue
+        label = game["status"] if overview else "주요 개발 소식"
         title = escape(entry["title"])
         if overview:
             name = escape(game["name"])
             url = f'/games/{game["slug"]}/#updates'
-            rows.append(f'''          <article>
+            return f'''          <article>
             <img src="{escape(game["cover"])}" alt="">
             <div>
               <p class="category">{escape(label)} · {escape(game["release"])}</p>
               <h2><a href="{url}">{name}</a></h2>
               <p>{title}</p>
-              <a class="text-link" href="{url}">업데이트 자세히 보기 →</a>
+              <a class="text-link" href="{url}">개발 소식 보기 →</a>
             </div>
-          </article>''')
+          </article>'''
         else:
-            rows.append(f'''          <article class="community-post">
+            return f'''          <article class="community-post">
             <p class="category">{escape(label)}</p>
             <h2>{title}</h2>
             <p>{escape(entry["summary"])}</p>
-          </article>''')
-    return "\n".join(rows)
+          </article>'''
+    return ""

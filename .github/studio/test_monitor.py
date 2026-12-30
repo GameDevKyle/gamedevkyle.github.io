@@ -14,10 +14,17 @@ class Checks(unittest.TestCase):
             model.assert_not_called()
 
     def test_changed(self):
-        with patch.object(m, 'analyze', return_value=dict(title='새로운 기능', version='', summary='설명')) as model:
-            m.apply(self.game, ['same'], {'new': '기능 변경', 'same': 'old'}, [])
+        with patch.object(m, 'analyze', return_value=dict(title='새로운 기능', major=True, summary='설명')) as model:
+            m.apply(self.game, ['same'], {'new': 'HOBINARY_MAJOR: 기능 변경', 'same': 'old'}, [])
             model.assert_called_once_with(self.game, ['기능 변경'])
             self.assertEqual(self.game['updates'][0]['title'], '새로운 기능')
+
+    def test_minor_changes(self):
+        before = json.dumps(self.game)
+        with patch.object(m, 'analyze') as model:
+            m.apply(self.game, [], {'a': '아이콘 교체', 'b': '빌드 v0.2.39'}, [])
+            model.assert_not_called()
+        self.assertEqual(json.dumps(self.game), before)
 
     def test_private_candidate(self):
         config = json.loads(m.CONFIG.read_text())
