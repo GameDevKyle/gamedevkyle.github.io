@@ -493,7 +493,7 @@ main:has(.bakery){
 .woodland .features:before,.woodland .features:after{display:none}
 .woodland .perks{padding-block:36px}
 .woodland .perks span{font:italic bold 30px Georgia,serif;color:var(--light)}
-.woodland+#screens .rail img{aspect-ratio:396/858}
+.ashen+#screens .rail img,.woodland+#screens .rail img{aspect-ratio:396/858}
 @media(min-width:701px){
   .woodland .art{width:64%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
   .woodland .art img{object-position:51% center}
