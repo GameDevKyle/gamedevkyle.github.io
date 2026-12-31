@@ -515,7 +515,7 @@ main:has(.bakery){
 .genre-links a:hover{background:var(--accent);color:white}
 .genre-section{padding-top:32px}
 .genre-section h2{font-size:clamp(20px,1.7vw,24px);margin-bottom:14px}
-.invasion+#screens .rail img{aspect-ratio:702/1519}
+.invasion+#screens .rail img{aspect-ratio:412/880}
 #viewer.era-viewer img{max-width:90vw;height:auto;max-height:73dvh}
 @media(max-width:640px){
   .genre-links{gap:6px}
