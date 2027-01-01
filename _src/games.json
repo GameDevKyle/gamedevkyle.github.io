@@ -25,6 +25,7 @@
   },
   {
     "slug": "the-forsaken-dawn",
+    "hidden": true,
     "name": "버림받은 여명",
     "english": "The Forsaken Dawn",
     "status": "프로토타입 개발 중",

@@ -105,7 +105,14 @@ def policy(game, key):
 
 
 if __name__ == "__main__":
-    catalog = json.loads(source("games.json"))
+    entries = json.loads(source("games.json"))
+    catalog = [game for game in entries if not game.get("hidden")]
+    for game in entries:
+        if game.get("hidden"):
+            # Replace the previously published page even when rebuilding in place.
+            target = HERE.parent / "games" / game["slug"] / "index.html"
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(source("hidden.html") + "\n", encoding="utf-8")
     feed = json.loads(source("channel.json"))
     games(catalog, feed)
     posts = [p for p in json.loads(source("posts.json")) if p["id"] not in feed.get("posts", {})]

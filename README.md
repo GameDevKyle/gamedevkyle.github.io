@@ -15,6 +15,10 @@ python3 -m http.server 8554 --bind 127.0.0.1
 
 버림받은 여명은 `GameDevKyle/The-Forsaken-Dawn`의 `develop` 브랜치에서 README의 최신 플레이 버전을 확인합니다. 현재 촬영 경로는 `prototype/index.html`이며 루트 `index.html`은 회귀 테스트용 보존판입니다.
 
+## 게임 소개 임시 숨김
+
+`_src/games.json`의 해당 게임에 `"hidden": true`를 설정하고 빌드하면 홈, 게임 목록, 개발 소식에서 빠지고 기존 상세 주소는 게임 목록으로 연결됩니다. 다시 공개할 때는 소개와 소식을 검토한 뒤 `hidden` 항목을 지우고 빌드합니다.
+
 ## 게임 추가
 
 1. `_src/games.json`에 고유한 영문 slug와 게임 정보, 이미지 경로를 추가합니다. 목록 순서가 표시 순서입니다.
